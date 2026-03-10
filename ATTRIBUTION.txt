@@ -1,0 +1,10 @@
+This package includes information from the O*NET 30.2 Database and O*NET Resource Center by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA.
+
+This package modifies and builds on some of that information. OpenAI has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.
+
+Changes made in this prototype:
+- Selected a curated subset of O*NET knowledge areas, skills, and work activities for a lightweight questionnaire.
+- Added an ITM scoring framework for I-shaped, T-shaped, and M-shaped talent.
+- Added AI collaboration questions.
+- Added an optional occupation matching layer for uploaded O*NET text files.
+- Added export and reporting functions.

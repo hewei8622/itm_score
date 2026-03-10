@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITM O*NET Profiler</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2430;
+      --muted: #667085;
+      --border: #e6e8ef;
+      --accent: #3b82f6;
+      --accent-2: #10b981;
+      --accent-3: #f59e0b;
+      --danger: #dc2626;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+      --i: #3b82f6;
+      --t: #f59e0b;
+      --m: #ef7d39;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, #f6f7fb 100%);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 35%),
+                  radial-gradient(circle at 20% 30%, rgba(245, 158, 11, 0.14), transparent 28%),
+                  var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 3vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 850px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .badge {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      background: rgba(255,255,255,0.8);
+      color: var(--text);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sticky {
+      position: sticky;
+      top: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.22rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .small {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #eef2ff;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #dbe4ff;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--i), var(--t), var(--m));
+      transition: width 0.25s ease;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: block;
+      background: #fcfcfe;
+    }
+
+    .nav-link:hover { border-color: #cfd7eb; }
+
+    .status {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .status.good {
+      background: #ecfdf5;
+      border-color: #b7ebd0;
+    }
+
+    .status.warn {
+      background: #fffaf0;
+      border-color: #f8ddb0;
+    }
+
+    .status.bad {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .question-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .question {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fcfcfe;
+    }
+
+    .question-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      align-items: baseline;
+    }
+
+    .question-name {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .question-source {
+      font-size: 0.78rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+
+    .question-desc {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 12px;
+    }
+
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .scale input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scale label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 60px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: white;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.05s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      padding: 8px 6px;
+    }
+
+    .scale label:hover {
+      border-color: #c9d4ec;
+      background: #f8fbff;
+    }
+
+    .scale input:checked + span {
+      color: white;
+    }
+
+    .scale label:has(input:checked) {
+      border-color: #9cc0ff;
+      background: linear-gradient(180deg, #5ea0ff, #3b82f6);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.18);
+      color: white;
+    }
+
+    .scale-number {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .scale-word {
+      font-size: 0.72rem;
+      opacity: 0.9;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button,
+    .buttonish {
+      appearance: none;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      background: var(--text);
+      color: white;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button.secondary,
+    .buttonish.secondary {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px dashed var(--border);
+    }
+
+    .goal-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .goal-card input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .goal-card label {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fcfcfe;
+      cursor: pointer;
+    }
+
+    .goal-card label strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .goal-card label span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .goal-card label:has(input:checked) {
+      border-color: #9cc0ff;
+      background: linear-gradient(180deg, #eef5ff, #f8fbff);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.12);
+    }
+
+    .hidden { display: none !important; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .score-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      background: white;
+    }
+
+    .score-card.i { border-top: 5px solid var(--i); }
+    .score-card.t { border-top: 5px solid var(--t); }
+    .score-card.m { border-top: 5px solid var(--m); }
+
+    .score-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .score-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 12px;
+      letter-spacing: -0.03em;
+    }
+
+    .meter {
+      height: 12px;
+      border-radius: 999px;
+      background: #eef2f7;
+      overflow: hidden;
+      border: 1px solid #e4e7ef;
+    }
+
+    .meter > div {
+      height: 100%;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .meter.i > div { background: var(--i); }
+    .meter.t > div { background: var(--t); }
+    .meter.m > div { background: var(--m); }
+
+    .micro-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .micro-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fcfcfe;
+    }
+
+    .micro-card h3 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+    }
+
+    .micro-card .big {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .summary-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #f9fbff, #ffffff);
+      border: 1px solid var(--border);
+    }
+
+    .summary-box h3 { margin: 0 0 8px; }
+    .summary-box p { margin: 0; color: var(--text); }
+
+    .domain-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .domain-row {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr) 58px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .domain-row .name {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .domain-bar {
+      height: 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #eff3f9;
+      overflow: hidden;
+    }
+
+    .domain-bar > div {
+      height: 100%;
+      background: linear-gradient(90deg, #8bb6ff, #4f8cff);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .rec-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fcfcfe;
+    }
+
+    .rec-card h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .rec-card p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .match-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .match-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fcfcfe;
+    }
+
+    .match-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .match-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .match-score {
+      font-size: 0.95rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .task-list {
+      margin-top: 8px;
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #fcfcfe;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    code.inline {
+      background: #f2f4f8;
+      border: 1px solid #e7e9ef;
+      border-radius: 8px;
+      padding: 1px 6px;
+      font-size: 0.9em;
+    }
+
+    .footer {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: white;
+      margin-right: 8px;
+      margin-top: 8px;
+    }
+
+    .notice {
+      margin-top: 14px;
+      border-radius: 16px;
+      border: 1px solid #f4dfb0;
+      background: #fffaf0;
+      padding: 14px;
+      color: #6b4f00;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sticky { position: static; }
+      .result-grid,
+      .rec-grid,
+      .micro-grid { grid-template-columns: 1fr; }
+      .domain-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .scale,
+      .legend { grid-template-columns: repeat(5, minmax(48px, 1fr)); }
+      .scale label { min-height: 58px; }
+      .question-head { flex-direction: column; align-items: start; }
+      .shell { padding-left: 12px; padding-right: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div style="margin-bottom: 20px;"><a href="index.html" style="text-decoration: none; color: var(--accent); font-weight: 600; display: inline-flex; align-items: center; gap: 6px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Home</a></div>
+    <section class="hero">
+      <h1>ITM Assessment</h1>
+      <p>
+        A type-like questionnaire for the AI era. It uses a curated O*NET-based starter pack to score
+        depth, breadth, and integration, then translates that into I, T, and M profile indices and skill-growth suggestions.
+      </p>
+      <div class="badge-row">
+        <div class="badge">Offline first</div>
+        <div class="badge">Continuous scores, not binary types</div>
+        <div class="badge">Optional O*NET file upload</div>
+        <div class="badge">Export report as JSON or text</div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sticky">
+        <div class="card">
+          <div class="section-title">
+            <h2 style="margin:0">Checklist</h2>
+            <span class="small" id="progressText">0% done</span>
+          </div>
+          <p>Move from top to bottom. You can save answers locally in your browser and export the final report.</p>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+          <div class="nav-list">
+            <a class="nav-link" href="#dataMode">1. Data mode</a>
+            <a class="nav-link" href="#domains">2. Domain wells</a>
+            <a class="nav-link" href="#skills">3. Skills and work patterns</a>
+            <a class="nav-link" href="#ai">4. AI collaboration and evidence</a>
+            <a class="nav-link" href="#goal">5. Growth direction</a>
+            <a class="nav-link" href="#results">6. Results</a>
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" id="fillDemoBtn">Fill demo</button>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+          <div class="footer">
+            This is a prototype index, not a validated psychometric instrument and not a population percentile.
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <section class="card" id="dataMode">
+          <h2>1. Data mode</h2>
+          <p>
+            The app works immediately with a bundled starter O*NET descriptor pack. The embedded official O*NET text files enable richer occupation matching automatically.
+          </p>
+          <div class="actions">
+            <label class="buttonish secondary" for="onetFiles">Upload O*NET .txt files</label>
+            <input id="onetFiles" type="file" accept=".txt" multiple class="hidden" />
+            <button type="button" class="secondary" id="clearFilesBtn">Clear uploaded files</button>
+          </div>
+          <div id="uploadStatus" class="status warn">
+            Built-in starter pack ready. Occupation matching is off until you upload official files.
+          </div>
+          <details style="margin-top:12px;">
+            <summary>Recommended files</summary>
+            <p style="margin-top:10px;">
+              For the strongest version, upload <code class="inline">Occupation Data.txt</code>, <code class="inline">Knowledge.txt</code>,
+              <code class="inline">Skills.txt</code>, <code class="inline">Work Activities.txt</code>, and optionally
+              <code class="inline">Task Statements.txt</code> and <code class="inline">Scales Reference.txt</code>.
+            </p>
+          </details>
+          <div class="pill">Built-in mode: curated O*NET-informed questionnaire</div>
+          <div class="pill">Enhanced mode: official O*NET occupation matching</div>
+        </section>
+
+        <section class="card" id="domains">
+          <div class="section-title">
+            <div>
+              <h2>2. Domain wells</h2>
+              <p>Rate how central each O*NET knowledge area is in your current work.</p>
+            </div>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <div>1<br/>Low</div>
+            <div>2<br/>Light</div>
+            <div>3<br/>Regular</div>
+            <div>4<br/>Strong</div>
+            <div>5<br/>Core</div>
+          </div>
+          <div id="knowledgeQuestions" class="question-grid"></div>
+        </section>
+
+        <section class="card" id="skills">
+          <h2>3. Skills and work patterns</h2>
+          <p>
+            These items blend O*NET skills and generalized work activities. They help estimate judgment, translation,
+            integration, and task profile.
+          </p>
+          <div class="legend" aria-hidden="true">
+            <div>1<br/>Rare</div>
+            <div>2<br/>Light</div>
+            <div>3<br/>Regular</div>
+            <div>4<br/>Strong</div>
+            <div>5<br/>Core</div>
+          </div>
+          <div id="capabilityQuestions" class="question-grid"></div>
+        </section>
+
+        <section class="card" id="ai">
+          <h2>4. AI collaboration and evidence</h2>
+          <p>
+            This section captures whether AI is broadening you, whether you still hold the judgment layer,
+            and how much integrator behavior already shows up in your work.
+          </p>
+          <div class="legend" aria-hidden="true">
+            <div>1<br/>No</div>
+            <div>2<br/>A bit</div>
+            <div>3<br/>Sometimes</div>
+            <div>4<br/>Often</div>
+            <div>5<br/>Very true</div>
+          </div>
+          <div id="depthAiQuestions" class="question-grid"></div>
+        </section>
+
+        <section class="card" id="goal">
+          <h2>5. Growth direction</h2>
+          <p>Pick the move you care about most right now. Your recommendations will tilt toward that goal.</p>
+          <div class="goal-grid" id="goalOptions"></div>
+          <div class="actions">
+            <button type="button" id="analyzeBtn">Analyze my profile</button>
+          </div>
+          <div id="validationMessage" class="status bad hidden"></div>
+        </section>
+
+        <section class="card" id="results">
+          <h2>6. Results</h2>
+          <p>Run the questionnaire to generate your ITM profile.</p>
+
+          <div id="resultsEmpty" class="status warn">
+            Nothing to show yet. Complete the questionnaire and click <strong>Analyze my profile</strong>.
+          </div>
+
+          <div id="resultsContent" class="hidden">
+            <div class="result-grid">
+              <div class="score-card i">
+                <div class="score-label">I index</div>
+                <div class="score-value" id="scoreI">0</div>
+                <div class="meter i"><div id="meterI"></div></div>
+              </div>
+              <div class="score-card t">
+                <div class="score-label">T index</div>
+                <div class="score-value" id="scoreT">0</div>
+                <div class="meter t"><div id="meterT"></div></div>
+              </div>
+              <div class="score-card m">
+                <div class="score-label">M index</div>
+                <div class="score-value" id="scoreM">0</div>
+                <div class="meter m"><div id="meterM"></div></div>
+              </div>
+            </div>
+
+            <div class="micro-grid">
+              <div class="micro-card">
+                <h3>Judgment</h3>
+                <div class="big" id="judgmentValue">0</div>
+              </div>
+              <div class="micro-card">
+                <h3>Breadth</h3>
+                <div class="big" id="breadthValue">0</div>
+              </div>
+              <div class="micro-card">
+                <h3>Integration</h3>
+                <div class="big" id="integrationValue">0</div>
+              </div>
+              <div class="micro-card">
+                <h3>AI leverage</h3>
+                <div class="big" id="aiValue">0</div>
+              </div>
+            </div>
+
+            <div class="summary-box" id="summaryBox"></div>
+            <div id="riskBox"></div>
+
+            <div class="card" style="padding:16px; margin-top:18px; box-shadow:none;">
+              <h3 style="margin:0 0 8px;">Your top wells</h3>
+              <p style="margin:0 0 12px;">These are the O*NET knowledge areas where your profile currently runs deepest.</p>
+              <div class="domain-list" id="domainList"></div>
+            </div>
+
+            <div class="card" style="padding:16px; margin-top:18px; box-shadow:none;">
+              <h3 style="margin:0 0 8px;">Recommended next moves</h3>
+              <p style="margin:0 0 12px;">Built from your profile shape, weak spots, and selected growth direction.</p>
+              <div class="rec-grid" id="recommendationGrid"></div>
+            </div>
+
+            <div class="card" style="padding:16px; margin-top:18px; box-shadow:none;">
+              <h3 style="margin:0 0 8px;">Optional O*NET occupation matches</h3>
+              <p style="margin:0 0 12px;">These light up when you upload official O*NET text files.</p>
+              <div id="matchStatus" class="status warn">Upload official O*NET files to enable occupation matching.</div>
+              <div id="matchList" class="match-list"></div>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="secondary" id="downloadJsonBtn">Download JSON report</button>
+              <button type="button" class="secondary" id="downloadTxtBtn">Download text report</button>
+            </div>
+
+            <div class="card" style="padding:16px; margin-top:24px; text-align:center; box-shadow:none; border:2px dashed var(--border);">
+              <h3 style="margin:0 0 12px; font-size:1.1rem;">Share your profile shape</h3>
+              <p style="margin:0 0 16px; color:var(--muted); font-size:0.95rem;">Let others know if you're an I, T, or M.</p>
+              <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+                <button type="button" class="buttonish" id="shareLinkedIn" style="background:#0077b5; border:none; padding:10px 16px; font-size:0.9rem;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg> LinkedIn
+                </button>
+                <button type="button" class="buttonish" id="shareX" style="background:#000000; border:none; padding:10px 16px; font-size:0.9rem;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X
+                </button>
+                <button type="button" class="buttonish" id="shareWeChat" style="background:#07C160; border:none; padding:10px 16px; font-size:0.9rem;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8.2 4.1c-3.8 0-6.9 2.6-6.9 5.8 0 1.8 1 3.4 2.6 4.6l-.8 2.5 2.8-1.4c.7.2 1.5.3 2.3.3 3.8 0 6.9-2.6 6.9-5.8 0-3.2-3.1-5.8-6.9-5.8zm-1.5 3.9c.4 0 .8.4.8.8 0 .4-.4.8-.8.8-.4 0-.8-.4-.8-.8 0-.4.3-.8.8-.8zm4 0c.4 0 .8.4.8.8 0 .4-.4.8-.8.8-.4 0-.8-.4-.8-.8 0-.4.3-.8.8-.8zm9 3c-3.1 0-5.7 2.1-5.7 4.8 0 1.5.8 2.8 2.1 3.8l-.7 2 2.3-1.2c.6.2 1.2.3 2 .3 3.1 0 5.7-2.1 5.7-4.8 0-2.7-2.6-4.8-5.7-4.8zm-2 2.6c.3 0 .6.3.6.6 0 .3-.3.6-.6.6-.3 0-.6-.3-.6-.6 0-.3.3-.6.6-.6zm3.6 0c.3 0 .6.3.6.6 0 .3-.3.6-.6.6-.3 0-.6-.3-.6-.6 0-.3.3-.6.6-.6z"/></svg> WeChat
+                </button>
+                <button type="button" class="buttonish" id="shareRedNote" style="background:#ff2442; border:none; padding:10px 16px; font-size:0.9rem;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> Xiaohongshu
+                </button>
+              </div>
+              <div id="copyNotice" style="display:none; color:var(--accent-2); font-size:0.9rem; margin-top:12px; font-weight:600;">Text copied to clipboard!</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Method</h2>
+          <p>
+            The built-in questionnaire uses a curated subset of O*NET knowledge areas, skills, and work activities,
+            then layers an ITM scoring model on top. The logic is simple:
+          </p>
+          <div class="pill">I = one strong well + concentration + judgment</div>
+          <div class="pill">T = one strong well + breadth + translation</div>
+          <div class="pill">M = multiple wells + integration + AI-enabled linking</div>
+          <div class="notice">
+            The current app gives normalized profile indices, not population percentiles. For a production release, the next step would be to
+            calibrate these indices against a real response sample and optionally benchmark users against occupation distributions from O*NET data.
+          </div>
+          <p style="margin-top:12px;">
+            When you upload official O*NET files, the app compares your importance-style profile against occupation ratings from the database.
+            That part is only as complete as the files you upload.
+          </p>
+          <div class="footer">
+            O*NET attribution is included in the downloadable package. This prototype modifies and builds on O*NET information and has not been approved,
+            endorsed, or tested by USDOL/ETA.
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="onet_data.js"></script>
+  <script>
+    const KNOWLEDGE_ITEMS = [
+      {
+        key: 'k_computers',
+        name: 'Computers and Electronics',
+        source: 'Knowledge.txt',
+        desc: 'Software, hardware, digital systems, and programming logic.',
+        adjacent: ['Engineering and Technology', 'Mathematics', 'Design', 'Administration and Management']
+      },
+      {
+        key: 'k_engineering',
+        name: 'Engineering and Technology',
+        source: 'Knowledge.txt',
+        desc: 'Applied engineering principles, systems, tools, and technical design.',
+        adjacent: ['Computers and Electronics', 'Design', 'Mathematics', 'Administration and Management']
+      },
+      {
+        key: 'k_math',
+        name: 'Mathematics',
+        source: 'Knowledge.txt',
+        desc: 'Quantitative reasoning, modeling, statistics, and formal problem-solving.',
+        adjacent: ['Computers and Electronics', 'Economics and Accounting', 'Engineering and Technology', 'Biology']
+      },
+      {
+        key: 'k_admin',
+        name: 'Administration and Management',
+        source: 'Knowledge.txt',
+        desc: 'Planning, managing work, allocating resources, and running operations.',
+        adjacent: ['Economics and Accounting', 'Communications and Media', 'Psychology', 'Law and Government']
+      },
+      {
+        key: 'k_econ',
+        name: 'Economics and Accounting',
+        source: 'Knowledge.txt',
+        desc: 'Financial thinking, business metrics, incentives, and trade-offs.',
+        adjacent: ['Administration and Management', 'Mathematics', 'Law and Government', 'Communications and Media']
+      },
+      {
+        key: 'k_comms',
+        name: 'Communications and Media',
+        source: 'Knowledge.txt',
+        desc: 'Writing, presentation, messaging, and how ideas reach people.',
+        adjacent: ['Design', 'Psychology', 'Administration and Management', 'Education and Training']
+      },
+      {
+        key: 'k_education',
+        name: 'Education and Training',
+        source: 'Knowledge.txt',
+        desc: 'Teaching, coaching, curriculum, and helping others learn.',
+        adjacent: ['Psychology', 'Communications and Media', 'Administration and Management', 'Medicine and Dentistry']
+      },
+      {
+        key: 'k_psychology',
+        name: 'Psychology',
+        source: 'Knowledge.txt',
+        desc: 'Human behavior, motivation, individual differences, and behavior change.',
+        adjacent: ['Education and Training', 'Communications and Media', 'Administration and Management', 'Medicine and Dentistry']
+      },
+      {
+        key: 'k_design',
+        name: 'Design',
+        source: 'Knowledge.txt',
+        desc: 'Structuring experience, form, and systems so they work well for people.',
+        adjacent: ['Engineering and Technology', 'Communications and Media', 'Computers and Electronics', 'Psychology']
+      },
+      {
+        key: 'k_law',
+        name: 'Law and Government',
+        source: 'Knowledge.txt',
+        desc: 'Rules, policy, institutions, governance, and compliance.',
+        adjacent: ['Administration and Management', 'Economics and Accounting', 'Communications and Media', 'Psychology']
+      },
+      {
+        key: 'k_biology',
+        name: 'Biology',
+        source: 'Knowledge.txt',
+        desc: 'Living systems, experiments, evidence, and life-science reasoning.',
+        adjacent: ['Medicine and Dentistry', 'Mathematics', 'Psychology', 'Engineering and Technology']
+      },
+      {
+        key: 'k_medicine',
+        name: 'Medicine and Dentistry',
+        source: 'Knowledge.txt',
+        desc: 'Clinical judgment, diagnosis, treatment, and health-related practice.',
+        adjacent: ['Biology', 'Psychology', 'Education and Training', 'Law and Government']
+      }
+    ];
+
+    const CAPABILITY_ITEMS = [
+      {
+        key: 's_critical',
+        name: 'Critical Thinking',
+        source: 'Skills.txt',
+        desc: 'Questioning claims, comparing options, and testing assumptions.',
+        weights: { judgment: 0.9, integration: 0.3 }
+      },
+      {
+        key: 's_complex',
+        name: 'Complex Problem Solving',
+        source: 'Skills.txt',
+        desc: 'Working through hard problems with multiple constraints.',
+        weights: { judgment: 0.4, integration: 0.8 }
+      },
+      {
+        key: 's_active',
+        name: 'Active Learning',
+        source: 'Skills.txt',
+        desc: 'Quickly learning new areas, tools, and methods.',
+        weights: { breadth: 0.7, ai: 0.2 }
+      },
+      {
+        key: 's_systems',
+        name: 'Systems Analysis',
+        source: 'Skills.txt',
+        desc: 'Seeing how parts connect and where trade-offs will land.',
+        weights: { integration: 1.0 }
+      },
+      {
+        key: 's_judgment',
+        name: 'Judgment and Decision Making',
+        source: 'Skills.txt',
+        desc: 'Choosing between options when consequences matter.',
+        weights: { judgment: 0.9, integration: 0.3 }
+      },
+      {
+        key: 's_coordination',
+        name: 'Coordination',
+        source: 'Skills.txt',
+        desc: 'Lining up work across people, teams, and dependencies.',
+        weights: { translation: 0.5, integration: 0.7 }
+      },
+      {
+        key: 's_speaking',
+        name: 'Speaking',
+        source: 'Skills.txt',
+        desc: 'Explaining ideas clearly, especially to people with different backgrounds.',
+        weights: { translation: 0.9 }
+      },
+      {
+        key: 's_writing',
+        name: 'Writing',
+        source: 'Skills.txt',
+        desc: 'Turning complexity into precise, useful language.',
+        weights: { translation: 0.8 }
+      },
+      {
+        key: 'wa_data',
+        name: 'Analyzing Data or Information',
+        source: 'Work Activities.txt',
+        desc: 'Working with evidence, metrics, patterns, and signals.',
+        weights: { judgment: 0.5, integration: 0.2 }
+      },
+      {
+        key: 'wa_decisions',
+        name: 'Making Decisions and Solving Problems',
+        source: 'Work Activities.txt',
+        desc: 'Making real calls instead of only offering first-pass ideas.',
+        weights: { judgment: 0.8, depth: 0.2 }
+      },
+      {
+        key: 'wa_strategy',
+        name: 'Developing Objectives and Strategies',
+        source: 'Work Activities.txt',
+        desc: 'Shaping direction, not just executing tasks.',
+        weights: { integration: 0.8, breadth: 0.3 }
+      },
+      {
+        key: 'wa_creative',
+        name: 'Thinking Creatively',
+        source: 'Work Activities.txt',
+        desc: 'Generating new approaches, combinations, and solutions.',
+        weights: { breadth: 0.2, integration: 0.4 }
+      },
+      {
+        key: 'wa_external',
+        name: 'Communicating with Persons Outside Organization',
+        source: 'Work Activities.txt',
+        desc: 'Operating across boundaries, stakeholders, and outside partners.',
+        weights: { translation: 0.8, integration: 0.2 }
+      },
+      {
+        key: 'wa_coach',
+        name: 'Coaching and Developing Others',
+        source: 'Work Activities.txt',
+        desc: 'Helping others level up and spreading knowledge.',
+        weights: { translation: 0.5, depth: 0.2 }
+      }
+    ];
+
+    const DEPTH_AI_ITEMS = [
+      {
+        key: 'd_error',
+        name: 'I can spot weak outputs in my core area quickly.',
+        desc: 'This is a practical judgment signal, especially in the AI era.'
+      },
+      {
+        key: 'd_signoff',
+        name: 'I am trusted with high-consequence decisions in at least one domain.',
+        desc: 'A simple indicator that your depth shows up where stakes are real.'
+      },
+      {
+        key: 'd_goto',
+        name: 'People come to me when a problem gets hard in my core area.',
+        desc: 'This catches whether your well is deep enough that others rely on it.'
+      },
+      {
+        key: 'd_translate',
+        name: 'I can translate between at least two different expert groups.',
+        desc: 'A strong T or M signal.'
+      },
+      {
+        key: 'd_connect',
+        name: 'I often connect ideas from different domains into one workable solution.',
+        desc: 'This is one of the clearest M-shape behaviors.'
+      },
+      {
+        key: 'ai_first',
+        name: 'I use AI for fast first passes, not final answers.',
+        desc: 'AI helps with speed, but I keep the judgment layer.'
+      },
+      {
+        key: 'ai_adjacent',
+        name: 'I use AI to explore adjacent domains faster.',
+        desc: 'This usually strengthens T-shape development.'
+      },
+      {
+        key: 'ai_bridge',
+        name: 'I use AI to connect information across domains, teams, or workflows.',
+        desc: 'This is where AI starts to amplify M-shape behavior.'
+      }
+    ];
+
+    const GOALS = [
+      {
+        key: 'goal_depth',
+        title: 'Deepen my core',
+        desc: 'Strengthen one well so my judgment is more defensible.'
+      },
+      {
+        key: 'goal_breadth',
+        title: 'Broaden around my core',
+        desc: 'Keep one main well, but add more working range across nearby areas.'
+      },
+      {
+        key: 'goal_second_spike',
+        title: 'Build a second deep spike',
+        desc: 'Move toward a real M by building another serious area of competence.'
+      },
+      {
+        key: 'goal_integrator',
+        title: 'Become more of an integrator',
+        desc: 'Own the seams between domains, teams, and systems.'
+      }
+    ];
+
+    const DEMO_PROFILE = {
+      k_computers: 4,
+      k_engineering: 3,
+      k_math: 4,
+      k_admin: 3,
+      k_econ: 2,
+      k_comms: 3,
+      k_education: 2,
+      k_psychology: 2,
+      k_design: 2,
+      k_law: 1,
+      k_biology: 1,
+      k_medicine: 1,
+      s_critical: 5,
+      s_complex: 4,
+      s_active: 4,
+      s_systems: 4,
+      s_judgment: 4,
+      s_coordination: 3,
+      s_speaking: 3,
+      s_writing: 3,
+      wa_data: 5,
+      wa_decisions: 4,
+      wa_strategy: 3,
+      wa_creative: 3,
+      wa_external: 2,
+      wa_coach: 2,
+      d_error: 4,
+      d_signoff: 3,
+      d_goto: 4,
+      d_translate: 3,
+      d_connect: 3,
+      ai_first: 5,
+      ai_adjacent: 4,
+      ai_bridge: 3,
+      goal: 'goal_breadth'
+    };
+
+    const STORAGE_KEY = 'itm_onet_profile_v1';
+    const state = {
+      uploaded: {},
+      parsed: {},
+      lastResults: null
+    };
+
+    function qs(sel) { return document.querySelector(sel); }
+    function qsa(sel) { return Array.from(document.querySelectorAll(sel)); }
+    function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+    function avg(arr) {
+      const valid = arr.filter(v => typeof v === 'number' && !Number.isNaN(v));
+      return valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : 0;
+    }
+    function normalize5(value) {
+      return clamp((Number(value) - 1) / 4, 0, 1);
+    }
+    function pct01(value) {
+      return Math.round(clamp(value, 0, 1) * 100);
+    }
+    function humanPct(value) {
+      return `${pct01(value)}`;
+    }
+
+    function makeScale(name, currentValue = '') {
+      const words = ['Low', 'Light', 'Regular', 'Strong', 'Core'];
+      return `
+        <div class="scale" role="radiogroup" aria-label="${name}">
+          ${[1,2,3,4,5].map(n => `
+            <label>
+              <input type="radio" name="${name}" value="${n}" ${String(currentValue) === String(n) ? 'checked' : ''} />
+              <span class="scale-number">${n}</span>
+              <span class="scale-word">${words[n-1]}</span>
+            </label>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderQuestion(item, value) {
+      return `
+        <div class="question">
+          <div class="question-head">
+            <div class="question-name">${item.name}</div>
+            <div class="question-source">${item.source || 'Profile'}</div>
+          </div>
+          <div class="question-desc">${item.desc}</div>
+          ${makeScale(item.key, value)}
+        </div>
+      `;
+    }
+
+    function renderGoal(goal, currentValue) {
+      return `
+        <div class="goal-card">
+          <label>
+            <input type="radio" name="goal" value="${goal.key}" ${currentValue === goal.key ? 'checked' : ''} />
+            <strong>${goal.title}</strong>
+            <span>${goal.desc}</span>
+          </label>
+        </div>
+      `;
+    }
+
+    function allQuestionKeys() {
+      return [
+        ...KNOWLEDGE_ITEMS.map(x => x.key),
+        ...CAPABILITY_ITEMS.map(x => x.key),
+        ...DEPTH_AI_ITEMS.map(x => x.key),
+        'goal'
+      ];
+    }
+
+    function getAnswers() {
+      const answers = {};
+      allQuestionKeys().forEach(key => {
+        const checked = document.querySelector(`input[name="${key}"]:checked`);
+        if (checked) answers[key] = checked.value;
+      });
+      return answers;
+    }
+
+    function setAnswers(data) {
+      allQuestionKeys().forEach(key => {
+        qsa(`input[name="${key}"]`).forEach(el => {
+          el.checked = String(data[key] || '') === String(el.value);
+        });
+      });
+      saveLocal();
+      updateProgress();
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(getAnswers()));
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        setAnswers(data);
+      } catch (err) {
+        console.warn('Could not load local data', err);
+      }
+    }
+
+    function clearLocal() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function updateProgress() {
+      const answers = getAnswers();
+      const total = allQuestionKeys().length;
+      const done = Object.keys(answers).length;
+      const progress = Math.round((done / total) * 100);
+      qs('#progressFill').style.width = `${progress}%`;
+      qs('#progressText').textContent = `${progress}% done`;
+    }
+
+    function renderAll() {
+      const saved = (() => {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+        catch { return {}; }
+      })();
+
+      qs('#knowledgeQuestions').innerHTML = KNOWLEDGE_ITEMS.map(item => renderQuestion(item, saved[item.key])).join('');
+      qs('#capabilityQuestions').innerHTML = CAPABILITY_ITEMS.map(item => renderQuestion(item, saved[item.key])).join('');
+      qs('#depthAiQuestions').innerHTML = DEPTH_AI_ITEMS.map(item => renderQuestion(item, saved[item.key])).join('');
+      qs('#goalOptions').innerHTML = GOALS.map(goal => renderGoal(goal, saved.goal)).join('');
+
+      document.body.addEventListener('change', (e) => {
+        if (e.target.matches('input[type="radio"]')) {
+          saveLocal();
+          updateProgress();
+        }
+      });
+
+      updateProgress();
+    }
+
+    function validateAnswers(answers) {
+      const missing = allQuestionKeys().filter(key => !(key in answers));
+      return {
+        ok: missing.length === 0,
+        missing
+      };
+    }
+
+    function domainScores(answers) {
+      return KNOWLEDGE_ITEMS.map(item => ({
+        name: item.name,
+        key: item.key,
+        score: normalize5(answers[item.key] || 1),
+        adjacent: item.adjacent
+      })).sort((a, b) => b.score - a.score);
+    }
+
+    function computeMetrics(answers) {
+      const domains = domainScores(answers);
+      const values = domains.map(d => d.score);
+      const total = values.reduce((sum, v) => sum + v, 0) || 1;
+      const shares = values.map(v => v / total);
+      const hhi = shares.reduce((sum, s) => sum + s * s, 0);
+      const hMin = 1 / values.length;
+      const concentration = clamp((hhi - hMin) / (1 - hMin), 0, 1);
+
+      const peak1 = domains[0]?.score || 0;
+      const peak2 = domains[1]?.score || 0;
+      const peak3 = domains[2]?.score || 0;
+      const adjacentBreadth = avg(domains.slice(1, 4).map(d => d.score));
+      const breadthCount = values.filter(v => v >= 0.5).length;
+      const breadth = clamp(breadthCount / 4, 0, 1);
+
+      const judgment = avg([
+        normalize5(answers.s_critical),
+        normalize5(answers.s_judgment),
+        normalize5(answers.wa_decisions),
+        normalize5(answers.d_error),
+        normalize5(answers.d_signoff)
+      ]);
+
+      const translation = avg([
+        normalize5(answers.s_speaking),
+        normalize5(answers.s_writing),
+        normalize5(answers.s_coordination),
+        normalize5(answers.wa_external),
+        normalize5(answers.d_translate)
+      ]);
+
+      const integration = avg([
+        normalize5(answers.s_systems),
+        normalize5(answers.s_complex),
+        normalize5(answers.wa_strategy),
+        normalize5(answers.d_connect),
+        normalize5(answers.ai_bridge)
+      ]);
+
+      const aiLeverage = avg([
+        normalize5(answers.ai_first),
+        normalize5(answers.ai_adjacent),
+        normalize5(answers.ai_bridge)
+      ]);
+
+      const depthEvidence = avg([
+        normalize5(answers.d_error),
+        normalize5(answers.d_signoff),
+        normalize5(answers.d_goto)
+      ]);
+
+      let iScore = 0.45 * peak1 + 0.25 * concentration + 0.20 * depthEvidence + 0.10 * judgment;
+      let tScore = 0.30 * peak1 + 0.20 * breadth + 0.20 * adjacentBreadth + 0.15 * translation + 0.10 * aiLeverage + 0.05 * depthEvidence;
+      let mScore = 0.20 * peak1 + 0.20 * peak2 + 0.10 * peak3 + 0.25 * integration + 0.15 * aiLeverage + 0.10 * breadth;
+
+      if (peak2 < 0.45) mScore *= 0.82;
+      if (peak3 < 0.35) mScore *= 0.9;
+      if (peak1 < 0.55) tScore *= 0.88;
+
+      const I = pct01(iScore);
+      const T = pct01(tScore);
+      const M = pct01(mScore);
+
+      const scoreArray = [
+        { key: 'I', value: I },
+        { key: 'T', value: T },
+        { key: 'M', value: M }
+      ].sort((a, b) => b.value - a.value);
+
+      let stage = 'Explorer';
+      if (peak1 >= 0.45) {
+        if (scoreArray[0].key === 'I') {
+          stage = depthEvidence >= 0.65 ? 'Strong I' : 'Emerging I';
+        } else if (scoreArray[0].key === 'T') {
+          stage = breadth >= 0.5 && translation >= 0.55 ? 'Strong T' : 'Emerging T';
+        } else if (scoreArray[0].key === 'M') {
+          stage = peak2 >= 0.55 && integration >= 0.6 ? 'Strong M' : 'Emerging M';
+        }
+      }
+
+      const lean = scoreArray[1].value >= scoreArray[0].value - 8 ? scoreArray[1].key : null;
+      const fakeBreadthRisk = breadth >= 0.6 && depthEvidence < 0.45 && aiLeverage >= 0.6;
+      const integrationGap = scoreArray[0].key === 'M' && integration < 0.5;
+
+      return {
+        I, T, M,
+        stage,
+        leadShape: scoreArray[0].key,
+        lean,
+        domains,
+        peak1,
+        peak2,
+        peak3,
+        concentration,
+        breadth,
+        judgment,
+        translation,
+        integration,
+        aiLeverage,
+        depthEvidence,
+        fakeBreadthRisk,
+        integrationGap,
+        topShapes: scoreArray
+      };
+    }
+
+    function nextDomainSuggestions(primaryDomain, currentDomains) {
+      if (!primaryDomain) return [];
+      const currentMap = new Map(currentDomains.map(d => [d.name, d.score]));
+      const scoredAdj = (primaryDomain.adjacent || []).map(name => ({
+        name,
+        score: currentMap.get(name) ?? 0
+      }));
+      return scoredAdj.sort((a, b) => a.score - b.score).slice(0, 2).map(x => x.name);
+    }
+
+    function textForSummary(metrics, answers) {
+      const top1 = metrics.domains[0];
+      const top2 = metrics.domains[1];
+      const top3 = metrics.domains[2];
+      const goal = GOALS.find(g => g.key === answers.goal)?.title || 'No goal selected';
+      const shapeLine = metrics.lean ? `${metrics.leadShape} leaning ${metrics.lean}` : metrics.leadShape;
+      return {
+        headline: `${metrics.stage} profile`,
+        paragraph: `Your current shape is ${shapeLine}. Your strongest well is ${top1.name}, followed by ${top2.name} and ${top3.name}. Judgment is ${humanPct(metrics.judgment)} and integration is ${humanPct(metrics.integration)}. Your selected growth direction is ${goal.toLowerCase()}.`
+      };
+    }
+
+    function buildRecommendations(metrics, answers) {
+      const primary = metrics.domains[0];
+      const secondary = metrics.domains[1];
+      const nextAdj = nextDomainSuggestions(primary, metrics.domains);
+      const goal = answers.goal;
+      const cards = [];
+
+      if (goal === 'goal_depth') {
+        cards.push({
+          title: `Double down on ${primary.name}`,
+          body: `Choose one high-consequence workflow in ${primary.name} where you move from first-pass work to review, sign-off, or final decision quality. This is the cleanest way to turn a good well into a deep one.`
+        });
+        cards.push({
+          title: 'Build your judgment loop',
+          body: metrics.judgment < 0.55
+            ? `Your judgment score is lagging your profile. Keep a short error log: what AI got wrong, what you missed, and what clues would have caught it earlier.`
+            : `Your judgment layer is already decent. Push it further by reviewing edge cases, red-teaming outputs, and teaching juniors how to catch mistakes.`
+        });
+        cards.push({
+          title: 'Use AI like a microscope',
+          body: `Use AI to generate alternatives, surface patterns, and summarize evidence. Keep the final call with you. In this framework, AI should help you dig faster, not choose where truth lives.`
+        });
+      }
+
+      if (goal === 'goal_breadth') {
+        cards.push({
+          title: `Keep ${primary.name} as your anchor`,
+          body: `Do not abandon your deepest well. T-shape works best when one domain is real and defensible.`
+        });
+        cards.push({
+          title: `Explore ${nextAdj.join(' and ')}`,
+          body: `These are useful adjacent wells around ${primary.name}. Use AI to learn the vocabulary, common tasks, and decision patterns, then apply them in one real project.`
+        });
+        cards.push({
+          title: 'Practice translation',
+          body: metrics.translation < 0.55
+            ? `Your next bottleneck is translation. Write one-page explainers, turn specialist language into plain language, and present work to non-specialists.`
+            : `Your translation layer is already helping. Push into more cross-functional work where you have to connect domain thinking to business or people decisions.`
+        });
+      }
+
+      if (goal === 'goal_second_spike') {
+        cards.push({
+          title: `Choose a second serious well`,
+          body: `Your current top domain is ${primary.name}. The best second spike is not random breadth. It should sit near a real seam, such as ${secondary.name} or ${nextAdj[0] || secondary.name}.`
+        });
+        cards.push({
+          title: 'Earn proof, not vocabulary',
+          body: `A second spike becomes real only when you can own outcomes in it. Aim for a project, output, or responsibility where other people would trust you independently in that second area.`
+        });
+        cards.push({
+          title: 'Use AI to bridge the ramp',
+          body: `Use AI to shorten onboarding into the second area, but test yourself on real tasks without relying on polished summaries. The danger is synthetic breadth without independent judgment.`
+        });
+      }
+
+      if (goal === 'goal_integrator') {
+        cards.push({
+          title: 'Own a seam, not a title',
+          body: `The fastest route to M-shape is to own a seam between domains, such as ${primary.name} and ${secondary.name}. Pick a workflow where failure usually comes from misalignment, not lack of raw effort.`
+        });
+        cards.push({
+          title: 'Raise your integration score',
+          body: metrics.integration < 0.6
+            ? `Your profile says the opportunity is systems thinking. Practice mapping stakeholders, dependencies, trade-offs, and hidden constraints before solutions are proposed.`
+            : `You already show strong integration behavior. Push toward system architecture, strategy, or cross-domain product decisions where multiple constraints collide.`
+        });
+        cards.push({
+          title: 'Use AI like a bridge builder',
+          body: `Have AI compare frameworks, summarize what each team cares about, and map conflicts across requirements. Then do the last mile yourself: priorities, trade-offs, and commitment.`
+        });
+      }
+
+      if (!cards.length) {
+        cards.push({ title: 'Start with one real well', body: 'Pick one domain where you want to be trusted. Depth first usually makes every later move easier.' });
+      }
+
+      return cards.slice(0, 3);
+    }
+
+    function buildRiskNotice(metrics) {
+      const notices = [];
+      if (metrics.fakeBreadthRisk) {
+        notices.push('AI-enabled breadth may be outrunning your core depth. That can create confident sounding but fragile work. Strengthen one pillar before expanding too fast.');
+      }
+      if (metrics.integrationGap) {
+        notices.push('Your M score is rising, but the integration layer is still light. To make M real, take on work where you connect constraints across teams, domains, or systems.');
+      }
+      if (metrics.leadShape === 'I' && metrics.translation < 0.45) {
+        notices.push('Your depth looks real, but translation is a bottleneck. Without a working horizontal bar, your expertise may stay isolated instead of scaling through teams and tools.');
+      }
+      return notices;
+    }
+
+    function renderResults(answers) {
+      const metrics = computeMetrics(answers);
+      const summary = textForSummary(metrics, answers);
+      const recommendations = buildRecommendations(metrics, answers);
+      const notices = buildRiskNotice(metrics);
+
+      state.lastResults = {
+        timestamp: new Date().toISOString(),
+        answers,
+        metrics
+      };
+
+      qs('#resultsEmpty').classList.add('hidden');
+      qs('#resultsContent').classList.remove('hidden');
+
+      qs('#scoreI').textContent = metrics.I;
+      qs('#scoreT').textContent = metrics.T;
+      qs('#scoreM').textContent = metrics.M;
+      qs('#meterI').style.width = `${metrics.I}%`;
+      qs('#meterT').style.width = `${metrics.T}%`;
+      qs('#meterM').style.width = `${metrics.M}%`;
+
+      qs('#judgmentValue').textContent = humanPct(metrics.judgment);
+      qs('#breadthValue').textContent = humanPct(metrics.breadth);
+      qs('#integrationValue').textContent = humanPct(metrics.integration);
+      qs('#aiValue').textContent = humanPct(metrics.aiLeverage);
+
+      qs('#summaryBox').innerHTML = `
+        <h3>${summary.headline}</h3>
+        <p>${summary.paragraph}</p>
+      `;
+
+      qs('#riskBox').innerHTML = notices.length
+        ? notices.map(text => `<div class="notice">${text}</div>`).join('')
+        : '';
+
+      qs('#domainList').innerHTML = metrics.domains.slice(0, 8).map(domain => `
+        <div class="domain-row">
+          <div class="name">${domain.name}</div>
+          <div class="domain-bar"><div style="width:${pct01(domain.score)}%"></div></div>
+          <div class="small" style="text-align:right;">${pct01(domain.score)}</div>
+        </div>
+      `).join('');
+
+      qs('#recommendationGrid').innerHTML = recommendations.map(card => `
+        <div class="rec-card">
+          <h4>${card.title}</h4>
+          <p>${card.body}</p>
+        </div>
+      `).join('');
+
+      renderOccupationMatches(answers);
+      qs('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function splitTsvLine(line) {
+      return line.split('\t');
+    }
+
+    function parseTsv(text) {
+      const clean = text.replace(/^\uFEFF/, '');
+      const lines = clean.split(/\r?\n/).filter(line => line.trim().length > 0);
+      if (!lines.length) return [];
+      const header = splitTsvLine(lines[0]).map(h => h.trim());
+      return lines.slice(1).map(line => {
+        const cols = splitTsvLine(line);
+        const row = {};
+        header.forEach((key, idx) => row[key] = (cols[idx] ?? '').trim());
+        return row;
+      });
+    }
+
+    function uploadedHas(files) {
+      return files.every(name => state.parsed[name]);
+    }
+
+    function standardizeScale(value, scaleId) {
+      const defaultScales = {
+        IM: { min: 1, max: 5 },
+        LV: { min: 0, max: 7 },
+        WI: { min: -3, max: 3 }
+      };
+      const scales = state.parsed['Scales Reference.txt'] || [];
+      const found = scales.find(row => row['Scale ID'] === scaleId);
+      const min = found ? Number(found['Minimum']) : (defaultScales[scaleId]?.min ?? 0);
+      const max = found ? Number(found['Maximum']) : (defaultScales[scaleId]?.max ?? 5);
+      if (!Number.isFinite(Number(value)) || max === min) return null;
+      return clamp((Number(value) - min) / (max - min), 0, 1);
+    }
+
+    function makeUserFeatureMap(answers) {
+      const map = {};
+      KNOWLEDGE_ITEMS.forEach(item => map[`Knowledge.txt::${item.name}::IM`] = normalize5(answers[item.key]));
+      CAPABILITY_ITEMS.forEach(item => {
+        if (item.source === 'Skills.txt' || item.source === 'Work Activities.txt') {
+          map[`${item.source}::${item.name}::IM`] = normalize5(answers[item.key]);
+        }
+      });
+      return map;
+    }
+
+    function occupationMatches(answers) {
+      if (!uploadedHas(['Occupation Data.txt'])) return [];
+
+      const userMap = makeUserFeatureMap(answers);
+      const occupationRows = state.parsed['Occupation Data.txt'] || [];
+      const occTitleMap = new Map(occupationRows.map(row => [row['O*NET-SOC Code'], row['Title'] || row['Description'] || row['O*NET-SOC Code']]));
+
+      const targetFiles = ['Knowledge.txt', 'Skills.txt', 'Work Activities.txt'];
+      const occProfiles = new Map();
+
+      targetFiles.forEach(fileName => {
+        const rows = state.parsed[fileName] || [];
+        rows.forEach(row => {
+          const scaleId = row['Scale ID'];
+          if (scaleId !== 'IM') return;
+          const name = row['Element Name'];
+          const code = row['O*NET-SOC Code'];
+          const key = `${fileName}::${name}::IM`;
+          if (!(key in userMap)) return;
+          const value = standardizeScale(row['Data Value'], scaleId);
+          if (value === null) return;
+          if (!occProfiles.has(code)) occProfiles.set(code, {});
+          occProfiles.get(code)[key] = value;
+        });
+      });
+
+      const matches = [];
+      for (const [code, features] of occProfiles.entries()) {
+        const overlapKeys = Object.keys(userMap).filter(key => features[key] !== undefined);
+        if (overlapKeys.length < 8) continue;
+        const diffs = overlapKeys.map(key => (userMap[key] - features[key]) ** 2);
+        const rmse = Math.sqrt(avg(diffs));
+        const coverage = overlapKeys.length / Object.keys(userMap).length;
+        const score = Math.round(clamp((1 - rmse) * (0.75 + 0.25 * coverage), 0, 1) * 100);
+        matches.push({
+          code,
+          title: occTitleMap.get(code) || code,
+          score,
+          coverage: Math.round(coverage * 100)
+        });
+      }
+
+      matches.sort((a, b) => b.score - a.score);
+
+      const taskRows = state.parsed['Task Statements.txt'] || [];
+      const tasksByOcc = new Map();
+      if (taskRows.length) {
+        taskRows.forEach(row => {
+          const code = row['O*NET-SOC Code'];
+          if (!tasksByOcc.has(code)) tasksByOcc.set(code, []);
+          const isCore = (row['Task Type'] || '').toLowerCase() === 'core';
+          tasksByOcc.get(code).push({
+            text: row['Task'],
+            core: isCore
+          });
+        });
+      }
+
+      return matches.slice(0, 5).map(match => ({
+        ...match,
+        tasks: (tasksByOcc.get(match.code) || [])
+          .sort((a, b) => Number(b.core) - Number(a.core))
+          .slice(0, 3)
+          .map(t => t.text)
+      }));
+    }
+
+    function renderOccupationMatches(answers) {
+      const matchStatus = qs('#matchStatus');
+      const matchList = qs('#matchList');
+      const hasMin = uploadedHas(['Occupation Data.txt', 'Knowledge.txt', 'Skills.txt', 'Work Activities.txt']);
+
+      if (!hasMin) {
+        matchStatus.className = 'status warn';
+        matchStatus.textContent = 'Upload Occupation Data.txt, Knowledge.txt, Skills.txt, and Work Activities.txt to enable official O*NET matching.';
+        matchList.innerHTML = '';
+        return;
+      }
+
+      const matches = occupationMatches(answers);
+      if (!matches.length) {
+        matchStatus.className = 'status warn';
+        matchStatus.textContent = 'I parsed your files, but there was not enough overlap to compute useful matches.';
+        matchList.innerHTML = '';
+        return;
+      }
+
+      matchStatus.className = 'status good';
+      matchStatus.textContent = 'Official O*NET matching is on. Scores below are light similarity matches based on the questionnaire items used in this prototype.';
+      matchList.innerHTML = matches.map(match => `
+        <div class="match-card">
+          <div class="match-top">
+            <div class="match-title">${match.title}</div>
+            <div class="match-score">Match ${match.score} | Coverage ${match.coverage}%</div>
+          </div>
+          <div class="small">O*NET-SOC ${match.code}</div>
+          ${match.tasks.length ? `
+            <div class="task-list">
+              ${match.tasks.map(task => `<div>• ${task}</div>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function updateUploadStatus() {
+      const box = qs('#uploadStatus');
+      const uploadedNames = Object.keys(state.parsed);
+      if (!uploadedNames.length) {
+        box.className = 'status warn';
+        box.textContent = 'Built-in starter pack ready. Occupation matching is off until you upload official files.';
+        return;
+      }
+      const names = uploadedNames.join(', ');
+      const enhanced = uploadedHas(['Occupation Data.txt', 'Knowledge.txt', 'Skills.txt', 'Work Activities.txt']);
+      box.className = enhanced ? 'status good' : 'status warn';
+      box.textContent = enhanced
+        ? `Loaded ${uploadedNames.length} file(s): ${names}. Official O*NET occupation matching is ready.`
+        : `Loaded ${uploadedNames.length} file(s): ${names}. Upload Occupation Data.txt, Knowledge.txt, Skills.txt, and Work Activities.txt for official matching.`;
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []);
+      for (const file of files) {
+        const text = await file.text();
+        state.uploaded[file.name] = file;
+        state.parsed[file.name] = parseTsv(text);
+      }
+      updateUploadStatus();
+      if (state.lastResults) renderOccupationMatches(state.lastResults.answers);
+    }
+
+    function clearFiles() {
+      state.uploaded = {};
+      state.parsed = {};
+      updateUploadStatus();
+      if (state.lastResults) renderOccupationMatches(state.lastResults.answers);
+    }
+
+    function reportPayload() {
+      if (!state.lastResults) return null;
+      const { answers, metrics } = state.lastResults;
+      return {
+        timestamp: new Date().toISOString(),
+        app: 'ITM O*NET Profiler',
+        goal: answers.goal,
+        answers,
+        metrics: {
+          I: metrics.I,
+          T: metrics.T,
+          M: metrics.M,
+          stage: metrics.stage,
+          leadShape: metrics.leadShape,
+          lean: metrics.lean,
+          judgment: pct01(metrics.judgment),
+          breadth: pct01(metrics.breadth),
+          integration: pct01(metrics.integration),
+          aiLeverage: pct01(metrics.aiLeverage),
+          depthEvidence: pct01(metrics.depthEvidence),
+          domains: metrics.domains.map(d => ({ name: d.name, score: pct01(d.score) }))
+        },
+        uploadedFiles: Object.keys(state.parsed)
+      };
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadJsonReport() {
+      const payload = reportPayload();
+      if (!payload) return;
+      downloadFile('itm_onet_profile_report.json', JSON.stringify(payload, null, 2), 'application/json');
+    }
+
+    function downloadTextReport() {
+      const payload = reportPayload();
+      if (!payload) return;
+      const topDomains = payload.metrics.domains.slice(0, 5).map(d => `${d.name}: ${d.score}`).join('\n');
+      const text = [
+        'ITM O*NET PROFILER REPORT',
+        '',
+        `Generated: ${payload.timestamp}`,
+        `Stage: ${payload.metrics.stage}`,
+        `Lead shape: ${payload.metrics.leadShape}${payload.metrics.lean ? ` leaning ${payload.metrics.lean}` : ''}`,
+        '',
+        `I index: ${payload.metrics.I}`,
+        `T index: ${payload.metrics.T}`,
+        `M index: ${payload.metrics.M}`,
+        '',
+        `Judgment: ${payload.metrics.judgment}`,
+        `Breadth: ${payload.metrics.breadth}`,
+        `Integration: ${payload.metrics.integration}`,
+        `AI leverage: ${payload.metrics.aiLeverage}`,
+        '',
+        'Top wells',
+        topDomains,
+        '',
+        `Growth goal: ${payload.goal}`,
+        '',
+        `Uploaded files: ${payload.uploadedFiles.join(', ') || 'None'}`,
+        '',
+        'Note: These are profile indices, not validated population percentiles.'
+      ].join('\n');
+      downloadFile('itm_onet_profile_report.txt', text, 'text/plain');
+    }
+
+    function showValidation(message) {
+      const box = qs('#validationMessage');
+      box.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    function hideValidation() {
+      qs('#validationMessage').classList.add('hidden');
+      qs('#validationMessage').textContent = '';
+    }
+
+    function wireEvents() {
+      qs('#analyzeBtn').addEventListener('click', () => {
+        const answers = getAnswers();
+        const validation = validateAnswers(answers);
+        if (!validation.ok) {
+          showValidation(`Please answer all items. ${validation.missing.length} response(s) are still missing.`);
+          return;
+        }
+        hideValidation();
+        renderResults(answers);
+      });
+
+      qs('#fillDemoBtn').addEventListener('click', () => {
+        setAnswers(DEMO_PROFILE);
+      });
+
+      qs('#resetBtn').addEventListener('click', () => {
+        qsa('input[type="radio"]').forEach(el => { el.checked = false; });
+        clearLocal();
+        updateProgress();
+        hideValidation();
+      });
+
+      qs('#onetFiles').addEventListener('change', async (e) => {
+        await handleFiles(e.target.files);
+      });
+
+      qs('#clearFilesBtn').addEventListener('click', () => {
+        qs('#onetFiles').value = '';
+        clearFiles();
+      });
+
+      qs('#downloadJsonBtn').addEventListener('click', downloadJsonReport);
+      qs('#downloadTxtBtn').addEventListener('click', downloadTextReport);
+
+      function getShareText() {
+        if (!state.lastResults) return "Find out your career shape in the AI era with the ITM Assessment!";
+        const { stage, leadShape, lean } = state.lastResults.metrics;
+        const shapeStr = lean ? `${leadShape} leaning ${lean}` : leadShape;
+        return `I just took the ITM Assessment and my profile is a ${stage} (${shapeStr}). Find out your AI-era career shape!`;
+      }
+
+      function getShareUrl() {
+        if (window.location.href.includes('file://')) {
+          return 'https://itm-assessment.example.com'; 
+        }
+        return window.location.href;
+      }
+
+      qs('#shareLinkedIn').addEventListener('click', () => {
+        const url = encodeURIComponent(getShareUrl());
+        window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank');
+      });
+
+      qs('#shareX').addEventListener('click', () => {
+        const text = encodeURIComponent(getShareText());
+        const url = encodeURIComponent(getShareUrl());
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+      });
+
+      function copyToClipboard() {
+        const fullText = `${getShareText()} ${getShareUrl()}`;
+        navigator.clipboard.writeText(fullText).then(() => {
+          const notice = qs('#copyNotice');
+          notice.style.display = 'block';
+          setTimeout(() => { notice.style.display = 'none'; }, 2000);
+        });
+      }
+
+      qs('#shareWeChat').addEventListener('click', copyToClipboard);
+      qs('#shareRedNote').addEventListener('click', copyToClipboard);
+    }
+
+    renderAll();
+    loadLocal();
+    wireEvents();
+    
+    async function initBundled() {
+      if (window.ONET_DATA) {
+        qs('#uploadStatus').className = 'status warn';
+        qs('#uploadStatus').textContent = 'Loading bundled O*NET database...';
+        await new Promise(r => setTimeout(r, 50));
+        for (const [filename, text] of Object.entries(window.ONET_DATA)) {
+          state.uploaded[filename] = true;
+          state.parsed[filename] = parseTsv(text);
+        }
+        // Change text/buttons to reflect that data is loaded
+        const actionsDiv = qs('#dataMode .actions');
+        if(actionsDiv) actionsDiv.style.display = 'none';
+        
+        updateUploadStatus();
+        if (state.lastResults) renderOccupationMatches(state.lastResults.answers);
+      } else {
+        updateUploadStatus();
+      }
+    }
+    initBundled();
+  </script>
+</body>
+</html>

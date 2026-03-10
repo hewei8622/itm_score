@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITM Career Shape Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --secondary: #10b981;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      
+      --i-color: #3b82f6; /* Blue */
+      --t-color: #f59e0b; /* Amber/Yellow for T */
+      --m-color: #ef4444; /* Red for M */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Top Navigation */
+    header {
+      width: 100%;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+    
+    .logo {
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.5px;
+      color: var(--text-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, var(--i-color), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 5% 4rem;
+      background: radial-gradient(circle at 50% 10%, rgba(139, 92, 246, 0.08) 0%, rgba(248, 250, 252, 1) 60%),
+                  radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+    }
+
+    .hero-content {
+      max-width: 800px;
+      z-index: 2;
+      animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+    }
+
+    .hero p {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), var(--i-color));
+      color: white;
+      padding: 1.2rem 3rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(139, 92, 246, 0.4);
+    }
+    
+    .cta-button:hover::before {
+      opacity: 1;
+    }
+
+    .hero-meta {
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .hero-img {
+      margin-top: 4rem;
+      max-width: 900px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(10px);
+      transition: transform 0.5s ease;
+    }
+
+    .hero-img img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Shapes Section */
+    .shapes-section {
+      padding: 6rem 5%;
+      background: white;
+      text-align: center;
+    }
+
+    .shapes-header {
+      max-width: 600px;
+      margin: 0 auto 4rem;
+    }
+
+    .shapes-header h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .shapes-header p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .shapes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .shape-card {
+      background: var(--bg-color);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid rgba(0,0,0,0.03);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .shape-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08);
+      background: white;
+    }
+
+    .shape-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      transition: height 0.3s ease;
+    }
+
+    .shape-card.i::before { background: var(--i-color); }
+    .shape-card.t::before { background: var(--t-color); }
+    .shape-card.m::before { background: var(--m-color); }
+
+    .shape-card:hover::before {
+      height: 10px;
+    }
+
+    .shape-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      color: white;
+    }
+
+    .shape-card.i .shape-icon {
+      background: linear-gradient(135deg, #60a5fa, var(--i-color));
+      box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .shape-card.t .shape-icon {
+      background: linear-gradient(135deg, #fbbf24, var(--t-color));
+      box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .shape-card.m .shape-icon {
+      background: linear-gradient(135deg, #fb7185, var(--m-color));
+      box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+    }
+
+    .shape-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .shape-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .shape-trait {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: rgba(0,0,0,0.04);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin: 0.25rem;
+    }
+
+    /* Framework Details */
+    .framework {
+      padding: 6rem 5%;
+      background: linear-gradient(180deg, white, var(--bg-color));
+    }
+    
+    .framework-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .framework-content {
+      flex: 1;
+    }
+
+    .framework-content h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .framework-content p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .framework-features {
+      list-style: none;
+      margin-top: 2rem;
+    }
+
+    .framework-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-icon {
+      background: rgba(139, 92, 246, 0.1);
+      color: var(--primary);
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .feature-text h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .feature-text p {
+      font-size: 1rem;
+      margin-bottom: 0;
+    }
+
+    .framework-img {
+      flex: 1;
+      position: relative;
+    }
+
+    .framework-img .blob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120%;
+      height: 120%;
+      background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 60%);
+      z-index: 1;
+    }
+    
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--secondary);
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Call to Action Footer Section */
+    .cta-section {
+      padding: 6rem 5%;
+      background: var(--text-dark);
+      color: white;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+    
+    .cta-section p {
+      font-size: 1.25rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .cta-section .cta-button {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    
+    .cta-section .cta-button:hover {
+      box-shadow: 0 15px 35px rgba(255,255,255,0.2);
+      transform: translateY(-4px);
+      color: var(--primary-hover);
+    }
+
+    footer {
+      background: #0f172a;
+      color: rgba(255,255,255,0.5);
+      padding: 3rem 5%;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .framework-inner {
+        flex-direction: column;
+      }
+      .framework-img {
+        display: none; /* Hide visualization on smaller screens or swap it */
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.5rem; }
+      .shapes-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">ITM <span>PROFILER</span></a>
+    <a href="test.html" class="nav-btn">Take Assessment</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="status-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        Powered by Official O*NET Data
+      </div>
+      <h1>Discover Your Career Shape in the AI Era</h1>
+      <p>Only 10 minutes to get a freakishly clear picture of your depth, breadth, and integration skills—and see if you're an I, T, or M-shaped professional.</p>
+      
+      <a href="test.html" class="cta-button">
+        Take the Assessment
+        <svg style="margin-left: 10px;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+      
+      <div class="hero-meta">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 10 Minutes</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Fully Free</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> Highly Accurate</span>
+      </div>
+    </div>
+    
+    <div class="hero-img">
+      <img src="ITM.png" alt="ITM Career Shapes Framework" />
+    </div>
+  </section>
+
+  <section class="shapes-section">
+    <div class="shapes-header">
+      <h2>Which shape are you?</h2>
+      <p>The AI era shifts how we combine skills. Understand which model fits your current trajectory.</p>
+    </div>
+    
+    <div class="shapes-grid">
+      <div class="shape-card i">
+        <div class="shape-icon">I</div>
+        <h3>I-Shaped</h3>
+        <p>You have immense depth in a single domain. You are the ultimate subject matter expert, exercising highly trusted judgment on the most difficult problems in your field.</p>
+        <div>
+          <span class="shape-trait">Deep Expertise</span>
+          <span class="shape-trait">Judgment</span>
+        </div>
+      </div>
+      
+      <div class="shape-card t">
+        <div class="shape-icon">T</div>
+        <h3>T-Shaped</h3>
+        <p>You possess a deep core of expertise but have grown significant breadth. You act as a translator, effectively communicating and coordinating across different teams.</p>
+        <div>
+          <span class="shape-trait">Core Deep Well</span>
+          <span class="shape-trait">Translation</span>
+        </div>
+      </div>
+      
+      <div class="shape-card m">
+        <div class="shape-icon">M</div>
+        <h3>M-Shaped</h3>
+        <p>You juggle multiple strong skill wells and link them effectively. You use AI to bridge disciplines, designing sweeping systems and handling cross-domain integrations natively.</p>
+        <div>
+          <span class="shape-trait">Multiple Wells</span>
+          <span class="shape-trait">Integration</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="framework">
+    <div class="framework-inner">
+      <div class="framework-content">
+        <h2>A Scientific Approach</h2>
+        <p>Don’t guess your shape. The ITM Profiler uses an official baseline to map exactly where you stand and what you should focus on next.</p>
+        
+        <ul class="framework-features">
+          <li>
+            <div class="feature-icon">📊</div>
+            <div class="feature-text">
+              <h4>O*NET Powered Data</h4>
+              <p>Built directly on the U.S. Department of Labor’s curated O*NET descriptors for knowledge, skills, and work activities.</p>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon">🤖</div>
+            <div class="feature-text">
+              <h4>Measures AI Leverage</h4>
+              <p>Scores whether you treat AI as a crutch, an accelerator, or an integration bridge capable of connecting siloed teams.</p>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon">📈</div>
+            <div class="feature-text">
+              <h4>Actionable Growth Paths</h4>
+              <p>Whether you want to drive deeper into your core or expand laterally, you receive exact next steps to accomplish your career goals.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="framework-img">
+        <div class="blob"></div>
+        <img src="ITM.png" alt="ITM Framework Details" style="width: 100%; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); position: relative; z-index: 2; transform: perspective(1000px) rotateY(-8deg); transition: transform 0.5s ease;" onmouseover="this.style.transform='perspective(1000px) rotateY(0deg) scale(1.05)'" onmouseout="this.style.transform='perspective(1000px) rotateY(-8deg)'">
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Ready to find out?</h2>
+    <p>Join the professionals preparing for the AI-driven economy by understanding their unique strengths and integration styles.</p>
+    <a href="test.html" class="cta-button">
+      Start the Assessment
+      <svg style="margin-left: 10px;" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </a>
+  </section>
+
+  <footer>
+    <p>This is a prototype utilizing O*NET data. It provides profile indices for I, T, and M shapes. Not validated psychometric population percentiles.</p>
+  </footer>
+
+</body>
+</html>
