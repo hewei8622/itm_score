@@ -1,0 +1,486 @@
+[
+  {
+    "code": "25-2057.00",
+    "title": "Special Education Teachers, Middle School",
+    "task_count": 40,
+    "dominant_domain": "Education and tutoring",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Education and tutoring",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 70.2,
+      "enable": 21.1,
+      "rebound": 8.8
+    },
+    "readiness": 22.5
+  },
+  {
+    "code": "19-2041.03",
+    "title": "Industrial Ecologists",
+    "task_count": 38,
+    "dominant_domain": "Academic research",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Academic research",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 18.6,
+      "enable": 79.1,
+      "rebound": 2.3
+    },
+    "readiness": 29.2
+  },
+  {
+    "code": "29-9099.01",
+    "title": "Midwives",
+    "task_count": 36,
+    "dominant_domain": "Medicine and healthcare",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Medicine and healthcare",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 83.0,
+      "enable": 12.8,
+      "rebound": 4.3
+    },
+    "readiness": 10.8
+  },
+  {
+    "code": "13-1161.01",
+    "title": "Search Marketing Strategists",
+    "task_count": 36,
+    "dominant_domain": "Marketing and copywriting",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Marketing and copywriting",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 23.3,
+      "enable": 34.9,
+      "rebound": 41.9
+    },
+    "readiness": 53.3
+  },
+  {
+    "code": "21-1012.00",
+    "title": "Educational, Guidance, and Career Counselors and Advisors",
+    "task_count": 35,
+    "dominant_domain": "Other Non-Desk",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Other Non-Desk",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 71.4,
+      "enable": 25.3,
+      "rebound": 3.3
+    },
+    "readiness": 28.7
+  },
+  {
+    "code": "15-1299.01",
+    "title": "Web Administrators",
+    "task_count": 35,
+    "dominant_domain": "Software engineering",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Software engineering",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 19.2,
+      "enable": 80.8,
+      "rebound": 0.0
+    },
+    "readiness": 61.1
+  },
+  {
+    "code": "11-9121.01",
+    "title": "Clinical Research Coordinators",
+    "task_count": 33,
+    "dominant_domain": "Academic research",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Academic research",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 18.6,
+      "enable": 79.1,
+      "rebound": 2.3
+    },
+    "readiness": 29.2
+  },
+  {
+    "code": "41-9022.00",
+    "title": "Real Estate Sales Agents",
+    "task_count": 33,
+    "dominant_domain": "Sales and CRM",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Sales and CRM",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 27.3,
+      "enable": 4.5,
+      "rebound": 68.2
+    },
+    "readiness": 36.4
+  },
+  {
+    "code": "11-9032.00",
+    "title": "Education Administrators, Kindergarten through Secondary",
+    "task_count": 32,
+    "dominant_domain": "Back-office automation",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Back-office automation",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 82.0,
+      "enable": 14.3,
+      "rebound": 3.7
+    },
+    "readiness": 37.0
+  },
+  {
+    "code": "43-4121.00",
+    "title": "Library Assistants, Clerical",
+    "task_count": 32,
+    "dominant_domain": "Business Operations and Management",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Business Operations and Management",
+        "share": 0.969
+      },
+      {
+        "name": "Education and tutoring",
+        "share": 0.031
+      }
+    ],
+    "are_mix": {
+      "avoid": 87.2,
+      "enable": 12.5,
+      "rebound": 0.3
+    },
+    "readiness": 23.5
+  },
+  {
+    "code": "11-1011.00",
+    "title": "Chief Executives",
+    "task_count": 31,
+    "dominant_domain": "Back-office automation",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Back-office automation",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 82.0,
+      "enable": 14.3,
+      "rebound": 3.7
+    },
+    "readiness": 37.0
+  },
+  {
+    "code": "13-2054.00",
+    "title": "Financial Risk Specialists",
+    "task_count": 30,
+    "dominant_domain": "Finance and accounting",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Finance and accounting",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 83.8,
+      "enable": 6.8,
+      "rebound": 9.5
+    },
+    "readiness": 22.5
+  },
+  {
+    "code": "27-2041.00",
+    "title": "Music Directors and Composers",
+    "task_count": 30,
+    "dominant_domain": "Arts, Media, and Entertainment",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Arts, Media, and Entertainment",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 21.4,
+      "enable": 76.8,
+      "rebound": 1.8
+    },
+    "readiness": 43.8
+  },
+  {
+    "code": "27-3023.00",
+    "title": "News Analysts, Reporters, and Journalists",
+    "task_count": 30,
+    "dominant_domain": "Data analysis and BI",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Data analysis and BI",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 22.4,
+      "enable": 76.3,
+      "rebound": 1.3
+    },
+    "readiness": 36.7
+  },
+  {
+    "code": "27-2012.00",
+    "title": "Producers and Directors",
+    "task_count": 30,
+    "dominant_domain": "Arts, Media, and Entertainment",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Arts, Media, and Entertainment",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 21.4,
+      "enable": 76.8,
+      "rebound": 1.8
+    },
+    "readiness": 43.8
+  },
+  {
+    "code": "27-4011.00",
+    "title": "Audio and Video Technicians",
+    "task_count": 29,
+    "dominant_domain": "Gaming and interactive media",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Gaming and interactive media",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 12.5,
+      "enable": 87.5,
+      "rebound": 0.0
+    },
+    "readiness": 49.7
+  },
+  {
+    "code": "15-1299.03",
+    "title": "Document Management Specialists",
+    "task_count": 23,
+    "dominant_domain": "Document and presentation creation",
+    "bucket": "heavy",
+    "heavy_share": 1.0,
+    "top_domains": [
+      {
+        "name": "Document and presentation creation",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 18.2,
+      "enable": 81.8,
+      "rebound": 0.0
+    },
+    "readiness": 54.4
+  },
+  {
+    "code": "13-1199.06",
+    "title": "Online Merchants",
+    "task_count": 34,
+    "dominant_domain": "E-commerce operations",
+    "bucket": "light",
+    "heavy_share": 0,
+    "top_domains": [
+      {
+        "name": "E-commerce operations",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 11.1,
+      "enable": 33.3,
+      "rebound": 55.6
+    },
+    "readiness": 40.5
+  },
+  {
+    "code": "35-2021.00",
+    "title": "Food Preparation Workers",
+    "task_count": 31,
+    "dominant_domain": "Food Preparation and Serving",
+    "bucket": "light",
+    "heavy_share": 0,
+    "top_domains": [
+      {
+        "name": "Food Preparation and Serving",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 78.9,
+      "enable": 0.0,
+      "rebound": 21.1
+    },
+    "readiness": 34.5
+  },
+  {
+    "code": "45-1011.00",
+    "title": "First-Line Supervisors of Farming, Fishing, and Forestry Workers",
+    "task_count": 30,
+    "dominant_domain": "Farming, Fishing, and Forestry",
+    "bucket": "light",
+    "heavy_share": 0,
+    "top_domains": [
+      {
+        "name": "Farming, Fishing, and Forestry",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 0.0,
+      "enable": 0.0,
+      "rebound": 100.0
+    },
+    "readiness": 47.3
+  },
+  {
+    "code": "47-2152.00",
+    "title": "Plumbers, Pipefitters, and Steamfitters",
+    "task_count": 30,
+    "dominant_domain": "Construction and Extraction",
+    "bucket": "light",
+    "heavy_share": 0,
+    "top_domains": [
+      {
+        "name": "Construction and Extraction",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 66.7,
+      "enable": 0.0,
+      "rebound": 33.3
+    },
+    "readiness": 17.3
+  },
+  {
+    "code": "15-1299.08",
+    "title": "Computer Systems Engineers/Architects",
+    "task_count": 28,
+    "dominant_domain": "Cybersecurity",
+    "bucket": "light",
+    "heavy_share": 0,
+    "top_domains": [
+      {
+        "name": "Cybersecurity",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 46.7,
+      "enable": 46.7,
+      "rebound": 6.7
+    },
+    "readiness": 37.9
+  },
+  {
+    "code": "37-1012.00",
+    "title": "First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers",
+    "task_count": 28,
+    "dominant_domain": "Building and Grounds Cleaning",
+    "bucket": "light",
+    "heavy_share": 0,
+    "top_domains": [
+      {
+        "name": "Building and Grounds Cleaning",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 75.0,
+      "enable": 0.0,
+      "rebound": 25.0
+    },
+    "readiness": 42.7
+  },
+  {
+    "code": "43-3071.00",
+    "title": "Tellers",
+    "task_count": 28,
+    "dominant_domain": "Customer service",
+    "bucket": "light",
+    "heavy_share": 0,
+    "top_domains": [
+      {
+        "name": "Customer service",
+        "share": 1.0
+      }
+    ],
+    "are_mix": {
+      "avoid": 53.8,
+      "enable": 30.8,
+      "rebound": 15.4
+    },
+    "readiness": 47.5
+  }
+]

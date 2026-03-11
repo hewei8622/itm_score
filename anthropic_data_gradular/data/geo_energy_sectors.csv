@@ -1,0 +1,17 @@
+geo,geo_label,Major_Sector,energy_tbtu,energy_quads,data_quality,source
+US-NY,New York,Residential,990.2,0.9902,real,EIA SEDS 2020
+US-NY,New York,Commercial,911.2,0.9112,real,EIA SEDS 2020
+US-NY,New York,Industrial,333.4,0.3334,real,EIA SEDS 2020
+US-NY,New York,Transportation,906.7,0.9067,real,EIA SEDS 2020
+US-CA,California,Residential,1259.7,1.2597,real,EIA SEDS 2020
+US-CA,California,Commercial,1124.3,1.1243,real,EIA SEDS 2020
+US-CA,California,Industrial,1605.6,1.6056,real,EIA SEDS 2020
+US-CA,California,Transportation,2353.2,2.3532,real,EIA SEDS 2020
+GB,United Kingdom,Residential,1493.7,1.4937,real,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Commercial,643.5,0.6435,real,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Industrial,971.1,0.9711,real,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Transportation,1388.4,1.3884,real,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+US,United States,Residential,6540.0,6.54,real,EIA AER 2020 (approximate)
+US,United States,Commercial,4490.0,4.49,real,EIA AER 2020 (approximate)
+US,United States,Industrial,22100.0,22.1,real,EIA AER 2020 (approximate)
+US,United States,Transportation,24300.0,24.3,real,EIA AER 2020 (approximate)

@@ -1,0 +1,94 @@
+description: Two-regime fitted METR model parameters
+model: P(D; cap, h, beta) * M(digi, reg, judg; w_phys, w_fric, w_judg) * n_tasks
+regimes:
+  US-NY:
+    observed:
+      params:
+        w_phys: 0.8081
+        w_fric: 3.0
+        w_judg: 2.7275
+        beta: 2.5
+        h50: 391.0154
+        h80: 110.5397
+      kl_divergence: 0.128775
+      spearman_rho: 0.8661
+    genoe_future:
+      params:
+        w_phys: 0.4423
+        w_fric: 1.3063
+        w_judg: 1.8242
+        beta: 0.7204
+        h50: 2115.7492
+        h80: 211.8813
+      kl_divergence: 0.0386
+      spearman_rho: 0.9678
+  US-CA:
+    observed:
+      params:
+        w_phys: 0.5401
+        w_fric: 1.2511
+        w_judg: 1.639
+        beta: 1.4436
+        h50: 194.688
+        h80: 108.0745
+      kl_divergence: 0.04908
+      spearman_rho: 0.956
+    genoe_future:
+      params:
+        w_phys: 0.4196
+        w_fric: 1.1868
+        w_judg: 1.7922
+        beta: 2.3528
+        h50: 244.804
+        h80: 310.1138
+      kl_divergence: 0.032856
+      spearman_rho: 0.9658
+  GB:
+    observed:
+      params:
+        w_phys: 0.424
+        w_fric: 1.11
+        w_judg: 1.67
+        beta: 1.3416
+        h50: 266.6487
+        h80: 113.041
+      kl_divergence: 0.05143
+      spearman_rho: 0.9248
+    genoe_future:
+      params:
+        w_phys: 0.4809
+        w_fric: 1.1686
+        w_judg: 1.7433
+        beta: 0.2
+        h50: 300.188
+        h80: 316.2278
+      kl_divergence: 0.03101
+      spearman_rho: 0.9529
+  US:
+    observed:
+      params:
+        w_phys: 0.6877
+        w_fric: 0.6227
+        w_judg: 1.6912
+        beta: 0.5836
+        h50: 595.3726
+        h80: 43.5
+      kl_divergence: 0.13002
+      spearman_rho: 0.8778
+    genoe_future:
+      params:
+        w_phys: 0.4319
+        w_fric: 1.2217
+        w_judg: 1.6056
+        beta: 1.4874
+        h50: 241.1213
+        h80: 306.6006
+      kl_divergence: 0.028582
+      spearman_rho: 0.9654
+hand_tuned_baseline:
+  w_phys: 0.34
+  w_fric: 1.86
+  w_judg: 2.0
+  beta: 1.0
+  h50: 59.76
+  h80: 9.79

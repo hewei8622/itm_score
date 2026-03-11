@@ -1,0 +1,79 @@
+model: "P(D; cap, h, beta) * M(digi, reg, judg; w) \u2014 METR-locked"
+metr_fixed:
+  h50: 870.027186
+  h80: 62.851039
+  cap_enable: 0.5
+  cap_avoid: 0.8
+thresholds:
+  T_enable: 40.0
+  T_avoid: 70.0
+  T_rebound: 80.0
+regimes:
+  US-NY:
+    observed:
+      params:
+        beta: 0.2
+        w_phys: 0.8097
+        w_fric: 0.732
+        w_judg: 0.7371
+      kl: 0.21916
+      spearman_rho: 0.8774
+    eloundou:
+      params:
+        beta: 2.0
+        w_phys: 0.6538
+        w_fric: 0.0165
+        w_judg: 0.1855
+      kl: 0.035569
+      spearman_rho: 0.6904
+  US-CA:
+    observed:
+      params:
+        beta: 0.7404
+        w_phys: 0.4856
+        w_fric: 0.2499
+        w_judg: 0.3327
+      kl: 0.072225
+      spearman_rho: 0.953
+    eloundou:
+      params:
+        beta: 2.0
+        w_phys: 0.7311
+        w_fric: 0.0
+        w_judg: 0.1424
+      kl: 0.021175
+      spearman_rho: 0.7631
+  GB:
+    observed:
+      params:
+        beta: 1.0729
+        w_phys: 0.4083
+        w_fric: 0.1662
+        w_judg: 0.3923
+      kl: 0.064893
+      spearman_rho: 0.9185
+    eloundou:
+      params:
+        beta: 2.0
+        w_phys: 0.6999
+        w_fric: 0.0348
+        w_judg: 0.1431
+      kl: 0.028113
+      spearman_rho: 0.6615
+  US:
+    observed:
+      params:
+        beta: 0.2
+        w_phys: 0.6781
+        w_fric: 0.3269
+        w_judg: 0.4746
+      kl: 0.14422
+      spearman_rho: 0.8665
+    eloundou:
+      params:
+        beta: 2.0
+        w_phys: 0.7338
+        w_fric: 0.0
+        w_judg: 0.1405
+      kl: 0.025524
+      spearman_rho: 0.7389

@@ -1,0 +1,12 @@
+{
+  "total_domains": 29,
+  "total_task_probes": 173,
+  "occupation_profiles": 913,
+  "occupation_heavy": 517,
+  "occupation_light": 396,
+  "archetype_total": 24,
+  "archetype_heavy": 17,
+  "archetype_light": 7,
+  "archetype_heavy_ratio": 0.708,
+  "archetype_light_ratio": 0.292
+}

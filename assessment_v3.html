@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITM Profiler v3 - Occupation-First Assessment</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e2533;
+      --muted: #6b7487;
+      --border: #e4e8f1;
+      --accent: #2457e5;
+      --accent-soft: #e8eeff;
+      --ok: #11986a;
+      --warn: #dc9b11;
+      --danger: #d63f3f;
+      --i: #2f74ff;
+      --t: #f19b1a;
+      --m: #dd5641;
+      --avoid: #d63f3f;
+      --enable: #11986a;
+      --rebound: #f19b1a;
+      --shadow: 0 6px 24px rgba(19, 28, 48, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 0% 0%, #eef3ff 0, transparent 35%), var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .header h1 span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .hero-note {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero-note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 246, 251, 0.95);
+      backdrop-filter: blur(3px);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -16px 14px;
+      padding: 10px 16px;
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #dde4f5;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #5e87ff);
+      transition: width 0.2s;
+    }
+
+    .progress-text {
+      margin-top: 4px;
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 14px;
+    }
+
+    .section h2 {
+      margin: 0 0 6px;
+      font-size: 1.16rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .occupation-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .occupation-toolbar input {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      width: 100%;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .pill-btn.active {
+      color: #fff;
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .occ-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      max-height: 380px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .occ-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: #fafcff;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .occ-card:hover {
+      border-color: #c8d6fa;
+      background: #f6f9ff;
+    }
+
+    .occ-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px rgba(36, 87, 229, 0.12) inset;
+    }
+
+    .occ-title {
+      font-size: 0.9rem;
+      font-weight: 650;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .occ-meta {
+      color: var(--muted);
+      font-size: 0.78rem;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .tag-heavy { background: #e9f2ff; color: #315dd9; }
+    .tag-light { background: #fff7e8; color: #a96a10; }
+    .tag-avoid { background: #fdecec; color: var(--avoid); }
+    .tag-enable { background: #e7f8f1; color: var(--enable); }
+    .tag-rebound { background: #fff7e8; color: var(--rebound); }
+
+    .mix-scale {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .mix-scale label,
+    .scale label {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px 7px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-height: 54px;
+      justify-content: center;
+    }
+
+    .mix-scale label:hover,
+    .scale label:hover {
+      border-color: #c8d6fa;
+    }
+
+    .mix-scale input,
+    .scale input {
+      display: none;
+    }
+
+    .mix-scale label:has(input:checked),
+    .scale label:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .question-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .question {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f9fbff;
+      padding: 12px;
+    }
+
+    .question-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .question-name {
+      font-size: 0.9rem;
+      font-weight: 640;
+    }
+
+    .question-desc {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    .domain-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      background: #fbfcff;
+    }
+
+    .domain-name {
+      font-size: 0.9rem;
+      font-weight: 640;
+    }
+
+    .domain-desc {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    .relevance-select {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .rel-option {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 6px 8px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .rel-option input { display: none; }
+    .rel-option.selected {
+      border-color: var(--accent);
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .scale-num {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .scale-word {
+      font-size: 0.68rem;
+      opacity: 0.9;
+    }
+
+    .inline-meta {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .goal-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      background: #fbfdff;
+      cursor: pointer;
+    }
+
+    .goal-card input { display: none; }
+    .goal-card:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .goal-card strong {
+      font-size: 0.88rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .goal-card span {
+      color: var(--muted);
+      font-size: 0.79rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .status {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .status.info { border: 1px solid #bfd0ff; background: #edf3ff; color: #28407d; }
+    .status.warn { border: 1px solid #f5ddab; background: #fff8ea; color: #916814; }
+    .status.bad { border: 1px solid #f2b0b0; background: #fdeeee; color: #a32929; }
+    .hidden { display: none !important; }
+
+    .results-section { margin-top: 20px; }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .score-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .shape-letter {
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+    .shape-letter.i { color: var(--i); }
+    .shape-letter.t { color: var(--t); }
+    .shape-letter.m { color: var(--m); }
+
+    .score-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin: 4px 0 8px;
+    }
+
+    .meter {
+      height: 6px;
+      border-radius: 99px;
+      background: #e4e9f3;
+      overflow: hidden;
+    }
+
+    .meter > div {
+      height: 100%;
+      width: 0;
+      transition: width 0.25s;
+    }
+
+    .meter-i { background: var(--i); }
+    .meter-t { background: var(--t); }
+    .meter-m { background: var(--m); }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sub-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      background: #fbfcff;
+    }
+
+    .sub-card .label {
+      color: var(--muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .sub-card .val {
+      margin-top: 3px;
+      font-size: 1.18rem;
+      font-weight: 740;
+    }
+
+    .are-bar {
+      display: flex;
+      width: 100%;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: #e7ebf4;
+    }
+
+    .are-avoid { background: var(--avoid); }
+    .are-enable { background: var(--enable); }
+    .are-rebound { background: var(--rebound); }
+
+    .domain-list,
+    .occ-match-list,
+    .rec-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .domain-row,
+    .occ-row,
+    .rec-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fbfdff;
+    }
+
+    .domain-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) minmax(0, 1fr) 48px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .domain-bar {
+      background: #e8edf6;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 7px;
+    }
+
+    .domain-bar > div {
+      height: 100%;
+      width: 0;
+      transition: width 0.25s;
+      background: linear-gradient(90deg, #6494ff, #255be8);
+    }
+
+    .occ-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .occ-score {
+      color: var(--accent);
+      font-weight: 760;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .occupation-toolbar {
+        grid-template-columns: 1fr;
+      }
+      .score-grid,
+      .sub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .domain-row {
+        grid-template-columns: 1fr;
+      }
+      .domain-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="header">
+      <h1>ITM <span>Profiler v3</span></h1>
+      <a class="back-link" href="index.html">Back to Home</a>
+    </div>
+
+    <div class="hero-note">
+      <p>
+        v3 is occupation-first: start from your role, then answer task-level readiness probes and ARE dynamics
+        (Avoid, Rebound, Enable). The quick-start occupation set is balanced to 70% AI-heavy and 30% AI-light roles.
+      </p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <div id="progressText" class="progress-text">0% done</div>
+    </div>
+
+    <section class="section" id="occupationSection">
+      <h2>1. Occupation Anchor</h2>
+      <p class="section-subtitle">Choose the role closest to your current work. You can switch to the full occupation list anytime.</p>
+      <div class="occupation-toolbar">
+        <input id="occSearch" type="search" placeholder="Search occupation title or O*NET code..." />
+        <div class="pill-group">
+          <button class="pill-btn active" data-filter="all" type="button">All</button>
+          <button class="pill-btn" data-filter="heavy" type="button">AI-heavy</button>
+          <button class="pill-btn" data-filter="light" type="button">AI-light</button>
+        </div>
+        <button id="toggleOccModeBtn" class="btn btn-secondary" type="button">Show Full List</button>
+      </div>
+      <div id="occCount" class="inline-meta"></div>
+      <div id="occupationList" class="occ-grid"></div>
+
+      <div style="margin-top:14px;">
+        <div class="inline-meta">How AI-heavy is your weekly work mix?</div>
+        <div class="mix-scale" id="aiMixScale">
+          <label><input type="radio" name="ai_mix" value="1" /><span>1</span><span>Mostly AI-light</span></label>
+          <label><input type="radio" name="ai_mix" value="2" /><span>2</span><span>Light-leaning</span></label>
+          <label><input type="radio" name="ai_mix" value="3" /><span>3</span><span>Balanced</span></label>
+          <label><input type="radio" name="ai_mix" value="4" /><span>4</span><span>Heavy-leaning</span></label>
+          <label><input type="radio" name="ai_mix" value="5" /><span>5</span><span>Mostly AI-heavy</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="domainSection">
+      <h2>2. Domain Relevance</h2>
+      <p class="section-subtitle">Rate relevance for at least 6 domains. v3 preloads a domain shortlist from your occupation anchor.</p>
+      <div id="domainList"></div>
+      <div class="btn-row">
+        <button id="showAllDomainsBtn" type="button" class="btn btn-secondary">Show All 29 Domains</button>
+      </div>
+    </section>
+
+    <section class="section" id="taskSection">
+      <h2>3. Task-Level Readiness</h2>
+      <p class="section-subtitle">These probes are selected from your domain profile with a target 70/30 heavy-light balance and ARE coverage.</p>
+      <div id="probeSummary" class="status info hidden"></div>
+      <div id="taskProbeList" class="question-grid"></div>
+    </section>
+
+    <section class="section" id="areSection">
+      <h2>4. ARE Dynamics (Avoid, Rebound, Enable)</h2>
+      <p class="section-subtitle">These items capture whether AI in your work is replacing effort, scaling throughput, or enabling new capability.</p>
+      <div id="areItemsList" class="question-grid"></div>
+    </section>
+
+    <section class="section" id="skillsSection">
+      <h2>5. Integration and Judgment Signals</h2>
+      <p class="section-subtitle">These indicators shape I/T/M interpretation and recommendation quality.</p>
+      <div id="skillsList" class="question-grid"></div>
+    </section>
+
+    <section class="section" id="goalSection">
+      <h2>6. Growth Direction</h2>
+      <p class="section-subtitle">Choose your near-term direction so recommendations are actionable.</p>
+      <div id="goalOptions" class="goal-grid"></div>
+    </section>
+
+    <div id="validationMessage" class="status bad hidden"></div>
+    <div class="btn-row">
+      <button id="analyzeBtn" type="button" class="btn btn-primary">Analyze My Profile</button>
+      <button id="fillDemoBtn" type="button" class="btn btn-secondary">Fill Demo</button>
+      <button id="resetBtn" type="button" class="btn btn-secondary">Reset</button>
+    </div>
+
+    <section class="section results-section" id="results">
+      <h2>Results</h2>
+      <div id="resultsEmpty" class="status warn">Complete the assessment and click Analyze to generate your v3 profile.</div>
+      <div id="resultsContent" class="hidden">
+        <div class="score-grid">
+          <div class="score-card">
+            <div class="shape-letter i">I</div>
+            <div id="scoreI" class="score-value">0</div>
+            <div class="meter"><div id="meterI" class="meter-i"></div></div>
+          </div>
+          <div class="score-card">
+            <div class="shape-letter t">T</div>
+            <div id="scoreT" class="score-value">0</div>
+            <div class="meter"><div id="meterT" class="meter-t"></div></div>
+          </div>
+          <div class="score-card">
+            <div class="shape-letter m">M</div>
+            <div id="scoreM" class="score-value">0</div>
+            <div class="meter"><div id="meterM" class="meter-m"></div></div>
+          </div>
+        </div>
+
+        <div class="sub-grid">
+          <div class="sub-card"><div class="label">Judgment</div><div id="judgmentValue" class="val">0</div></div>
+          <div class="sub-card"><div class="label">Breadth</div><div id="breadthValue" class="val">0</div></div>
+          <div class="sub-card"><div class="label">Integration</div><div id="integrationValue" class="val">0</div></div>
+          <div class="sub-card"><div class="label">AI Readiness</div><div id="aiValue" class="val">0</div></div>
+          <div class="sub-card"><div class="label">ARE Span</div><div id="areSpanValue" class="val">0</div></div>
+        </div>
+
+        <div id="summaryBox" class="status info"></div>
+
+        <div style="margin-top:12px;">
+          <div class="inline-meta">ARE portfolio</div>
+          <div class="are-bar">
+            <div id="areBarAvoid" class="are-avoid" style="width:0%"></div>
+            <div id="areBarEnable" class="are-enable" style="width:0%"></div>
+            <div id="areBarRebound" class="are-rebound" style="width:0%"></div>
+          </div>
+          <div id="areLegend" class="inline-meta"></div>
+        </div>
+
+        <div id="coverageBox" class="status info" style="margin-top:10px;"></div>
+
+        <div style="margin-top:14px;">
+          <div class="inline-meta">Top domains</div>
+          <div id="domainResults" class="domain-list"></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="inline-meta">Occupation matches (v3 compact profile matching)</div>
+          <div id="occupationMatches" class="occ-match-list"></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="inline-meta">Recommendations</div>
+          <div id="recommendationGrid" class="rec-grid"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="itm_v3_bundle.js"></script>
+  <script src="app_v3.js"></script>
+</body>
+</html>

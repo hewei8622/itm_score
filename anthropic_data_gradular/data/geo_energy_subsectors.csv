@@ -1,0 +1,65 @@
+geo,geo_label,Energy_Subsector,Major_Sector,energy_tbtu,energy_quads,national_ratio_share,data_quality,sector_total_tbtu,sector_total_source
+US-NY,New York,Computing and Digital,Commercial,58.0,0.058,0.0637,proxy (national ratio × real sector total),911.2,EIA SEDS 2020
+US-NY,New York,Lighting,Commercial,129.8,0.1298,0.1424,proxy (national ratio × real sector total),911.2,EIA SEDS 2020
+US-NY,New York,Cooling,Commercial,107.8,0.1078,0.1183,proxy (national ratio × real sector total),911.2,EIA SEDS 2020
+US-NY,New York,Cooking,Commercial,88.8,0.0888,0.0974,proxy (national ratio × real sector total),911.2,EIA SEDS 2020
+US-NY,New York,Refrigeration,Commercial,67.5,0.0675,0.0741,proxy (national ratio × real sector total),911.2,EIA SEDS 2020
+US-NY,New York,Healthcare (Specialized),Commercial,10.0,0.01,0.0,proxy (national ratio × real sector total),911.2,EIA SEDS 2020
+US-NY,New York,Space heating,Residential,431.0,0.431,0.4352,proxy (national ratio × real sector total),990.2,EIA SEDS 2020
+US-NY,New York,Water heating,Residential,68.2,0.0682,0.0689,proxy (national ratio × real sector total),990.2,EIA SEDS 2020
+US-NY,New York,Machine drive,Industrial,333.4,0.3334,1.0,proxy (national ratio × real sector total),333.4,EIA SEDS 2020
+US-NY,New York,Process heating,Industrial,10.0,0.01,0.0,proxy (national ratio × real sector total),333.4,EIA SEDS 2020
+US-NY,New York,Construction/Agriculture (Heavy Eq),Industrial,10.0,0.01,0.0,proxy (national ratio × real sector total),333.4,EIA SEDS 2020
+US-NY,New York,Truck (tractor-trailer),Transportation,233.1,0.2331,0.257,proxy (national ratio × real sector total),906.7,EIA SEDS 2020
+US-NY,New York,Light-duty vehicles (short wheelbase),Transportation,561.6,0.5616,0.6194,proxy (national ratio × real sector total),906.7,EIA SEDS 2020
+US-NY,New York,Air,Transportation,62.1,0.0621,0.0685,proxy (national ratio × real sector total),906.7,EIA SEDS 2020
+US-NY,New York,Rail freight,Transportation,21.3,0.0213,0.0235,proxy (national ratio × real sector total),906.7,EIA SEDS 2020
+US-NY,New York,Water,Transportation,28.7,0.0287,0.0316,proxy (national ratio × real sector total),906.7,EIA SEDS 2020
+US-CA,California,Computing and Digital,Commercial,71.6,0.0716,0.0637,proxy (national ratio × real sector total),1124.3,EIA SEDS 2020
+US-CA,California,Lighting,Commercial,160.1,0.1601,0.1424,proxy (national ratio × real sector total),1124.3,EIA SEDS 2020
+US-CA,California,Cooling,Commercial,133.0,0.133,0.1183,proxy (national ratio × real sector total),1124.3,EIA SEDS 2020
+US-CA,California,Cooking,Commercial,109.5,0.1095,0.0974,proxy (national ratio × real sector total),1124.3,EIA SEDS 2020
+US-CA,California,Refrigeration,Commercial,83.3,0.0833,0.0741,proxy (national ratio × real sector total),1124.3,EIA SEDS 2020
+US-CA,California,Healthcare (Specialized),Commercial,10.0,0.01,0.0,proxy (national ratio × real sector total),1124.3,EIA SEDS 2020
+US-CA,California,Space heating,Residential,548.3,0.5483,0.4352,proxy (national ratio × real sector total),1259.7,EIA SEDS 2020
+US-CA,California,Water heating,Residential,86.8,0.0868,0.0689,proxy (national ratio × real sector total),1259.7,EIA SEDS 2020
+US-CA,California,Machine drive,Industrial,1605.6,1.6056,1.0,proxy (national ratio × real sector total),1605.6,EIA SEDS 2020
+US-CA,California,Process heating,Industrial,10.0,0.01,0.0,proxy (national ratio × real sector total),1605.6,EIA SEDS 2020
+US-CA,California,Construction/Agriculture (Heavy Eq),Industrial,10.0,0.01,0.0,proxy (national ratio × real sector total),1605.6,EIA SEDS 2020
+US-CA,California,Truck (tractor-trailer),Transportation,604.8,0.6048,0.257,proxy (national ratio × real sector total),2353.2,EIA SEDS 2020
+US-CA,California,Light-duty vehicles (short wheelbase),Transportation,1457.6,1.4576,0.6194,proxy (national ratio × real sector total),2353.2,EIA SEDS 2020
+US-CA,California,Air,Transportation,161.1,0.1611,0.0685,proxy (national ratio × real sector total),2353.2,EIA SEDS 2020
+US-CA,California,Rail freight,Transportation,55.3,0.0553,0.0235,proxy (national ratio × real sector total),2353.2,EIA SEDS 2020
+US-CA,California,Water,Transportation,74.4,0.0744,0.0316,proxy (national ratio × real sector total),2353.2,EIA SEDS 2020
+GB,United Kingdom,Computing and Digital,Commercial,41.0,0.041,0.0637,proxy (national ratio × real sector total),643.5,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Lighting,Commercial,91.6,0.0916,0.1424,proxy (national ratio × real sector total),643.5,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Cooling,Commercial,76.1,0.0761,0.1183,proxy (national ratio × real sector total),643.5,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Cooking,Commercial,62.7,0.0627,0.0974,proxy (national ratio × real sector total),643.5,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Refrigeration,Commercial,47.7,0.0477,0.0741,proxy (national ratio × real sector total),643.5,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Healthcare (Specialized),Commercial,10.0,0.01,0.0,proxy (national ratio × real sector total),643.5,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Space heating,Residential,650.1,0.6501,0.4352,proxy (national ratio × real sector total),1493.7,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Water heating,Residential,102.9,0.1029,0.0689,proxy (national ratio × real sector total),1493.7,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Machine drive,Industrial,971.1,0.9711,1.0,proxy (national ratio × real sector total),971.1,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Process heating,Industrial,10.0,0.01,0.0,proxy (national ratio × real sector total),971.1,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Construction/Agriculture (Heavy Eq),Industrial,10.0,0.01,0.0,proxy (national ratio × real sector total),971.1,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Truck (tractor-trailer),Transportation,356.9,0.3569,0.257,proxy (national ratio × real sector total),1388.4,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Light-duty vehicles (short wheelbase),Transportation,860.0,0.86,0.6194,proxy (national ratio × real sector total),1388.4,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Air,Transportation,95.1,0.0951,0.0685,proxy (national ratio × real sector total),1388.4,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Rail freight,Transportation,32.6,0.0326,0.0235,proxy (national ratio × real sector total),1388.4,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+GB,United Kingdom,Water,Transportation,43.9,0.0439,0.0316,proxy (national ratio × real sector total),1388.4,"ECUK 2020 (DESNZ), 1 mtoe = 39.0 TBtu"
+US,United States,Computing and Digital,Commercial,285.9,0.2859,0.0637,proxy (national ratio × real sector total),4490.0,EIA AER 2020 (approximate)
+US,United States,Lighting,Commercial,639.4,0.6394,0.1424,proxy (national ratio × real sector total),4490.0,EIA AER 2020 (approximate)
+US,United States,Cooling,Commercial,531.2,0.5312,0.1183,proxy (national ratio × real sector total),4490.0,EIA AER 2020 (approximate)
+US,United States,Cooking,Commercial,437.4,0.4374,0.0974,proxy (national ratio × real sector total),4490.0,EIA AER 2020 (approximate)
+US,United States,Refrigeration,Commercial,332.8,0.3328,0.0741,proxy (national ratio × real sector total),4490.0,EIA AER 2020 (approximate)
+US,United States,Healthcare (Specialized),Commercial,10.0,0.01,0.0,proxy (national ratio × real sector total),4490.0,EIA AER 2020 (approximate)
+US,United States,Space heating,Residential,2846.4,2.8464,0.4352,proxy (national ratio × real sector total),6540.0,EIA AER 2020 (approximate)
+US,United States,Water heating,Residential,450.5,0.4505,0.0689,proxy (national ratio × real sector total),6540.0,EIA AER 2020 (approximate)
+US,United States,Machine drive,Industrial,22100.0,22.1,1.0,proxy (national ratio × real sector total),22100.0,EIA AER 2020 (approximate)
+US,United States,Process heating,Industrial,10.0,0.01,0.0,proxy (national ratio × real sector total),22100.0,EIA AER 2020 (approximate)
+US,United States,Construction/Agriculture (Heavy Eq),Industrial,10.0,0.01,0.0,proxy (national ratio × real sector total),22100.0,EIA AER 2020 (approximate)
+US,United States,Truck (tractor-trailer),Transportation,6245.9,6.2459,0.257,proxy (national ratio × real sector total),24300.0,EIA AER 2020 (approximate)
+US,United States,Light-duty vehicles (short wheelbase),Transportation,15051.5,15.0515,0.6194,proxy (national ratio × real sector total),24300.0,EIA AER 2020 (approximate)
+US,United States,Air,Transportation,1663.9,1.6639,0.0685,proxy (national ratio × real sector total),24300.0,EIA AER 2020 (approximate)
+US,United States,Rail freight,Transportation,570.8,0.5708,0.0235,proxy (national ratio × real sector total),24300.0,EIA AER 2020 (approximate)
+US,United States,Water,Transportation,767.9,0.7679,0.0316,proxy (national ratio × real sector total),24300.0,EIA AER 2020 (approximate)

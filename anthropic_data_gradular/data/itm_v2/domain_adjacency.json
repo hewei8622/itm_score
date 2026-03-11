@@ -1,0 +1,350 @@
+{
+  "Academic research": {
+    "similar": [
+      "Data analysis and BI",
+      "Arts, Media, and Entertainment",
+      "Gaming and interactive media",
+      "Document and presentation creation"
+    ],
+    "contrasting": [
+      "Protective Service",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "Arts, Media, and Entertainment": {
+    "similar": [
+      "Data analysis and BI",
+      "Document and presentation creation",
+      "Academic research",
+      "Gaming and interactive media"
+    ],
+    "contrasting": [
+      "Protective Service",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "Back-office automation": {
+    "similar": [
+      "Business Operations and Management",
+      "Finance and accounting",
+      "Education and tutoring",
+      "Customer service"
+    ],
+    "contrasting": [
+      "Production",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "Building and Grounds Cleaning": {
+    "similar": [
+      "Food Preparation and Serving",
+      "Construction and Extraction",
+      "Transportation and Material Moving",
+      "Other Non-Desk"
+    ],
+    "contrasting": [
+      "Document and presentation creation",
+      "Gaming and interactive media"
+    ]
+  },
+  "Business Operations and Management": {
+    "similar": [
+      "Finance and accounting",
+      "Back-office automation",
+      "Education and tutoring",
+      "Legal"
+    ],
+    "contrasting": [
+      "Production",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "Construction and Extraction": {
+    "similar": [
+      "Food Preparation and Serving",
+      "Transportation and Material Moving",
+      "Building and Grounds Cleaning",
+      "Medicine and healthcare"
+    ],
+    "contrasting": [
+      "Software engineering",
+      "Gaming and interactive media"
+    ]
+  },
+  "Customer service": {
+    "similar": [
+      "Cybersecurity",
+      "Education and tutoring",
+      "Back-office automation",
+      "Marketing and copywriting"
+    ],
+    "contrasting": [
+      "Protective Service",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "Cybersecurity": {
+    "similar": [
+      "Customer service",
+      "Legal",
+      "Education and tutoring",
+      "Data analysis and BI"
+    ],
+    "contrasting": [
+      "Protective Service",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "Data analysis and BI": {
+    "similar": [
+      "Arts, Media, and Entertainment",
+      "Academic research",
+      "Document and presentation creation",
+      "Gaming and interactive media"
+    ],
+    "contrasting": [
+      "Protective Service",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "Document and presentation creation": {
+    "similar": [
+      "Software engineering",
+      "Gaming and interactive media",
+      "Arts, Media, and Entertainment",
+      "Data analysis and BI"
+    ],
+    "contrasting": [
+      "Protective Service",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "E-commerce operations": {
+    "similar": [
+      "Marketing and copywriting",
+      "Sales and CRM",
+      "Travel and logistics",
+      "Customer service"
+    ],
+    "contrasting": [
+      "Healthcare Physical Support",
+      "Protective Service"
+    ]
+  },
+  "Education and tutoring": {
+    "similar": [
+      "Finance and accounting",
+      "Back-office automation",
+      "Business Operations and Management",
+      "Legal"
+    ],
+    "contrasting": [
+      "Production",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "Farming, Fishing, and Forestry": {
+    "similar": [
+      "Production",
+      "Transportation and Material Moving",
+      "Construction and Extraction",
+      "Building and Grounds Cleaning"
+    ],
+    "contrasting": [
+      "Gaming and interactive media",
+      "Business Operations and Management"
+    ]
+  },
+  "Finance and accounting": {
+    "similar": [
+      "Business Operations and Management",
+      "Back-office automation",
+      "Education and tutoring",
+      "Legal"
+    ],
+    "contrasting": [
+      "Production",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "Food Preparation and Serving": {
+    "similar": [
+      "Building and Grounds Cleaning",
+      "Construction and Extraction",
+      "Personal Care and Service",
+      "Medicine and healthcare"
+    ],
+    "contrasting": [
+      "Software engineering",
+      "Gaming and interactive media"
+    ]
+  },
+  "Gaming and interactive media": {
+    "similar": [
+      "Document and presentation creation",
+      "Software engineering",
+      "Arts, Media, and Entertainment",
+      "Data analysis and BI"
+    ],
+    "contrasting": [
+      "Protective Service",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "Healthcare Physical Support": {
+    "similar": [
+      "Personal Care and Service",
+      "Protective Service",
+      "Medicine and healthcare",
+      "Other Non-Desk"
+    ],
+    "contrasting": [
+      "Software engineering",
+      "Gaming and interactive media"
+    ]
+  },
+  "Installation, Maintenance, and Repair": {
+    "similar": [
+      "Other Non-Desk",
+      "Medicine and healthcare",
+      "Personal Care and Service",
+      "Healthcare Physical Support"
+    ],
+    "contrasting": [
+      "Software engineering",
+      "Gaming and interactive media"
+    ]
+  },
+  "Legal": {
+    "similar": [
+      "Education and tutoring",
+      "Cybersecurity",
+      "Business Operations and Management",
+      "Customer service"
+    ],
+    "contrasting": [
+      "Production",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "Marketing and copywriting": {
+    "similar": [
+      "E-commerce operations",
+      "Customer service",
+      "Sales and CRM",
+      "Cybersecurity"
+    ],
+    "contrasting": [
+      "Healthcare Physical Support",
+      "Protective Service"
+    ]
+  },
+  "Medicine and healthcare": {
+    "similar": [
+      "Personal Care and Service",
+      "Healthcare Physical Support",
+      "Protective Service",
+      "Installation, Maintenance, and Repair"
+    ],
+    "contrasting": [
+      "Software engineering",
+      "Gaming and interactive media"
+    ]
+  },
+  "Other Non-Desk": {
+    "similar": [
+      "Installation, Maintenance, and Repair",
+      "Medicine and healthcare",
+      "Personal Care and Service",
+      "Healthcare Physical Support"
+    ],
+    "contrasting": [
+      "Software engineering",
+      "Gaming and interactive media"
+    ]
+  },
+  "Personal Care and Service": {
+    "similar": [
+      "Healthcare Physical Support",
+      "Protective Service",
+      "Medicine and healthcare",
+      "Food Preparation and Serving"
+    ],
+    "contrasting": [
+      "Software engineering",
+      "Gaming and interactive media"
+    ]
+  },
+  "Production": {
+    "similar": [
+      "Transportation and Material Moving",
+      "Farming, Fishing, and Forestry",
+      "Construction and Extraction",
+      "Building and Grounds Cleaning"
+    ],
+    "contrasting": [
+      "Software engineering",
+      "Gaming and interactive media"
+    ]
+  },
+  "Protective Service": {
+    "similar": [
+      "Healthcare Physical Support",
+      "Personal Care and Service",
+      "Medicine and healthcare",
+      "Food Preparation and Serving"
+    ],
+    "contrasting": [
+      "Software engineering",
+      "Gaming and interactive media"
+    ]
+  },
+  "Sales and CRM": {
+    "similar": [
+      "Travel and logistics",
+      "E-commerce operations",
+      "Marketing and copywriting",
+      "Customer service"
+    ],
+    "contrasting": [
+      "Healthcare Physical Support",
+      "Protective Service"
+    ]
+  },
+  "Software engineering": {
+    "similar": [
+      "Document and presentation creation",
+      "Gaming and interactive media",
+      "Arts, Media, and Entertainment",
+      "Data analysis and BI"
+    ],
+    "contrasting": [
+      "Protective Service",
+      "Farming, Fishing, and Forestry"
+    ]
+  },
+  "Transportation and Material Moving": {
+    "similar": [
+      "Construction and Extraction",
+      "Building and Grounds Cleaning",
+      "Food Preparation and Serving",
+      "Production"
+    ],
+    "contrasting": [
+      "Software engineering",
+      "Gaming and interactive media"
+    ]
+  },
+  "Travel and logistics": {
+    "similar": [
+      "Sales and CRM",
+      "E-commerce operations",
+      "Marketing and copywriting",
+      "Customer service"
+    ],
+    "contrasting": [
+      "Healthcare Physical Support",
+      "Protective Service"
+    ]
+  }
+}

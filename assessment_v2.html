@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITM Profiler v2 — AI-Era Career Shape Assessment</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2430;
+      --muted: #667085;
+      --border: #e6e8ef;
+      --accent: #7c3aed;
+      --accent-light: #ede9fe;
+      --i: #3b82f6;
+      --t: #f59e0b;
+      --m: #ef4444;
+      --avoid: #ef4444;
+      --enable: #10b981;
+      --rebound: #f59e0b;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .shell { max-width: 1100px; margin: 0 auto; padding: 24px 16px 80px; }
+
+    /* Header */
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 0; margin-bottom: 8px;
+    }
+    .header h1 { font-size: 1.5rem; font-weight: 700; }
+    .header h1 span { color: var(--accent); }
+    .back-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+    /* Tier selector */
+    .tier-bar {
+      display: flex; gap: 8px; margin-bottom: 24px;
+      background: var(--card); border-radius: var(--radius); padding: 6px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .tier-btn {
+      flex: 1; padding: 10px 16px; border: none; background: transparent;
+      border-radius: 12px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      color: var(--muted); transition: all 0.2s;
+    }
+    .tier-btn.active { background: var(--accent); color: white; }
+    .tier-btn:hover:not(.active) { background: var(--accent-light); color: var(--accent); }
+    .tier-btn small { display: block; font-weight: 400; font-size: 0.78rem; opacity: 0.8; margin-top: 2px; }
+
+    /* Progress bar */
+    .progress-bar {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 10px 0; margin: 0 -16px; padding-left: 16px; padding-right: 16px;
+    }
+    .progress-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--i)); border-radius: 3px; transition: width 0.3s; width: 0; }
+    .progress-text { font-size: 0.8rem; color: var(--muted); margin-top: 4px; text-align: right; }
+
+    /* Section cards */
+    .section {
+      background: var(--card); border-radius: var(--radius);
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+      padding: 28px 24px; margin-bottom: 20px;
+    }
+    .section h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+    .section-subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .section-label { font-size: 1rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .section-hint { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+
+    /* Domain cards */
+    .domain-card {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; margin-bottom: 8px;
+      border: 1px solid var(--border); border-radius: 12px;
+      transition: border-color 0.2s;
+    }
+    .domain-card:hover { border-color: var(--accent); }
+    .domain-info { flex: 1; min-width: 0; }
+    .domain-name { font-weight: 600; font-size: 0.95rem; }
+    .domain-desc { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .task-hint { display: block; color: var(--muted); font-size: 0.78rem; font-style: italic; margin-top: 4px; opacity: 0.8; }
+
+    .relevance-select { display: flex; gap: 4px; flex-shrink: 0; margin-left: 12px; }
+    .rel-option {
+      padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border); background: var(--bg);
+      transition: all 0.15s; text-align: center; user-select: none;
+    }
+    .rel-option input { display: none; }
+    .rel-option.selected { background: var(--accent); color: white; border-color: var(--accent); }
+    .rel-option:hover:not(.selected) { border-color: var(--accent); color: var(--accent); }
+
+    /* Questions */
+    .question {
+      padding: 16px; margin-bottom: 12px;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--bg);
+    }
+    .question-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .question-name { font-weight: 600; font-size: 0.95rem; }
+    .question-source { font-size: 0.75rem; color: var(--muted); background: var(--card); padding: 2px 8px; border-radius: 8px; white-space: nowrap; }
+    .question-desc { color: var(--muted); font-size: 0.85rem; margin: 6px 0 12px; }
+
+    .scale { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scale label {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px;
+      cursor: pointer; transition: all 0.15s; background: var(--card); min-width: 60px;
+    }
+    .scale label:hover { border-color: var(--accent); }
+    .scale label:has(input:checked) { background: var(--accent); color: white; border-color: var(--accent); }
+    .scale input { display: none; }
+    .scale-number { font-weight: 700; font-size: 1rem; }
+    .scale-word { font-size: 0.7rem; }
+
+    /* ARE tags */
+    .are-tag {
+      font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
+    }
+    .are-avoid { background: #fef2f2; color: var(--avoid); }
+    .are-enable { background: #ecfdf5; color: var(--enable); }
+    .are-rebound { background: #fffbeb; color: var(--rebound); }
+
+    /* Probe domain groups */
+    .probe-domain-group { margin-bottom: 20px; }
+    .probe-domain-label { font-size: 0.9rem; color: var(--accent); margin-bottom: 8px; font-weight: 700; }
+
+    /* Goal cards */
+    .goal-card {
+      padding: 14px 16px; margin-bottom: 8px;
+      border: 1px solid var(--border); border-radius: 12px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .goal-card:hover { border-color: var(--accent); }
+    .goal-card:has(input:checked) { border-color: var(--accent); background: var(--accent-light); }
+    .goal-card input { display: none; }
+    .goal-card strong { display: block; font-size: 0.95rem; margin-bottom: 2px; }
+    .goal-card span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 28px; border: none; border-radius: 12px;
+      font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: #6d28d9; transform: translateY(-1px); }
+    .btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-row { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+
+    .empty-note { color: var(--muted); font-style: italic; font-size: 0.9rem; }
+
+    /* Validation */
+    .validation { background: #fef2f2; color: #b91c1c; padding: 12px 16px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; margin-bottom: 16px; }
+    .hidden { display: none !important; }
+
+    /* Results */
+    .results-section { margin-top: 32px; }
+
+    .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .score-card {
+      text-align: center; padding: 20px; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .score-card .shape-letter { font-size: 2rem; font-weight: 800; }
+    .score-card .shape-letter.i { color: var(--i); }
+    .score-card .shape-letter.t { color: var(--t); }
+    .score-card .shape-letter.m { color: var(--m); }
+    .score-value { font-size: 2.5rem; font-weight: 800; }
+    .score-meter { height: 6px; background: var(--border); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+    .score-meter div { height: 100%; border-radius: 3px; transition: width 0.5s; }
+    .meter-i { background: var(--i); }
+    .meter-t { background: var(--t); }
+    .meter-m { background: var(--m); }
+
+    .sub-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+    .sub-metric {
+      text-align: center; padding: 14px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border);
+    }
+    .sub-metric .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .sub-metric .val { font-size: 1.4rem; font-weight: 700; margin-top: 4px; }
+
+    /* AI Readiness Dashboard */
+    .are-dashboard {
+      background: linear-gradient(135deg, #f8f7ff, #f0fdf4);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; margin-bottom: 24px;
+    }
+    .are-dashboard h3 { font-size: 1.1rem; margin-bottom: 16px; }
+    .are-bar-container { height: 24px; border-radius: 12px; overflow: hidden; display: flex; margin-bottom: 16px; }
+    .are-bar-avoid { background: var(--avoid); transition: width 0.5s; }
+    .are-bar-enable { background: var(--enable); transition: width 0.5s; }
+    .are-bar-rebound { background: var(--rebound); transition: width 0.5s; }
+    .are-legend { display: flex; gap: 20px; font-size: 0.85rem; margin-bottom: 16px; flex-wrap: wrap; }
+    .are-legend span { display: flex; align-items: center; gap: 6px; }
+    .are-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .are-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .are-stat {
+      text-align: center; padding: 12px; background: rgba(255,255,255,0.7);
+      border-radius: 10px; border: 1px solid rgba(0,0,0,0.04);
+    }
+    .are-stat .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+    .are-stat .val { font-size: 1.2rem; font-weight: 700; margin-top: 2px; }
+
+    .summary-box { padding: 20px; background: var(--bg); border-radius: 12px; margin-bottom: 20px; }
+    .summary-box h3 { margin-bottom: 8px; }
+
+    .notice {
+      padding: 14px 16px; background: #fffbeb; border: 1px solid #fde68a;
+      border-radius: 10px; font-size: 0.9rem; margin-bottom: 8px; color: #92400e;
+    }
+
+    .domain-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .domain-row .name { width: 220px; font-size: 0.85rem; flex-shrink: 0; }
+    .domain-bar { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 4px; transition: width 0.4s; }
+    .bar-enable { background: var(--enable); }
+    .bar-avoid { background: var(--avoid); }
+    .bar-rebound { background: var(--rebound); }
+    .domain-row .small { width: 30px; text-align: right; font-size: 0.8rem; color: var(--muted); }
+
+    .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .rec-card {
+      padding: 20px; border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--card); box-shadow: var(--shadow);
+    }
+    .rec-card h4 { margin-bottom: 8px; color: var(--accent); }
+    .rec-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+
+    /* Progressive disclosure */
+    .section.locked {
+      opacity: 0.45;
+      pointer-events: none;
+      position: relative;
+    }
+    .section.locked::after {
+      content: 'Complete the section above first';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 20px; font-weight: 600; font-size: 0.85rem; color: var(--muted);
+      box-shadow: var(--shadow); pointer-events: none;
+    }
+
+    /* Data error banner */
+    .error-banner {
+      background: #fef2f2; border: 1px solid #fca5a5; border-radius: var(--radius);
+      padding: 16px 20px; margin-bottom: 20px; color: #991b1b; font-weight: 600;
+    }
+
+    /* Occupation match cards */
+    .occ-match { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; margin-bottom: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+    .occ-match .occ-title { font-weight: 600; font-size: 0.95rem; }
+    .occ-match .occ-code { font-size: 0.75rem; color: var(--muted); }
+    .occ-match .occ-score { font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .domain-card { flex-direction: column; align-items: flex-start; }
+      .relevance-select { margin-left: 0; margin-top: 8px; }
+      .score-grid { grid-template-columns: 1fr; }
+      .sub-metrics { grid-template-columns: repeat(2, 1fr); }
+      .are-stats { grid-template-columns: repeat(2, 1fr); }
+      .tier-bar { flex-wrap: wrap; }
+      .tier-btn { min-width: 0; font-size: 0.82rem; padding: 8px 10px; }
+    }
+
+    /* Print styles */
+    @media print {
+      body { background: white; }
+      .shell { padding: 0; max-width: none; }
+      .header, .tier-bar, .progress-bar, #domainScanSection, #taskProbeSection,
+      #skillsSection, #aiSection, #areSection, #goalSection,
+      #validationMessage, .btn-row, #resultsEmpty, #downloadJsonBtn, #downloadTxtBtn { display: none !important; }
+      .section { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+      #resultsContent { display: block !important; }
+      #dataError, #resultsEmpty { display: none !important; }
+      .are-dashboard { background: white; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>ITM <span>Profiler v2</span></h1>
+      <a href="index.html" class="back-link">Back to Home</a>
+    </div>
+
+    <!-- Data error banner (hidden by default) -->
+    <div id="dataError" class="error-banner hidden">
+      Failed to load assessment data. Make sure <code>itm_v2_bundle.js</code> is present alongside this file.
+    </div>
+
+    <!-- Tier selector -->
+    <div class="tier-bar">
+      <button class="tier-btn active" data-tier="quick">Quick<small>~10 min</small></button>
+      <button class="tier-btn" data-tier="standard">Standard<small>~20 min</small></button>
+      <button class="tier-btn" data-tier="comprehensive">Comprehensive<small>~30 min</small></button>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-bar">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0% done</div>
+    </div>
+
+    <!-- Stage 1: Domain Scan -->
+    <div class="section" id="domainScanSection">
+      <h2>1. Your Work Domains</h2>
+      <p class="section-subtitle">How relevant is each domain to your current work? Rate all 29 domains — this takes about 2 minutes.</p>
+      <div id="domainScanList"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="generateProbesBtn">Continue to Task Probes</button>
+      </div>
+    </div>
+
+    <!-- Stage 2: Task Probes -->
+    <div class="section" id="taskProbeSection">
+      <h2>2. Task-Level Depth</h2>
+      <p class="section-subtitle">Based on your domains, here are specific tasks. Rate your ownership level for each.</p>
+      <div id="taskProbeList"></div>
+    </div>
+
+    <!-- Stage 3: Skills -->
+    <div class="section" id="skillsSection">
+      <h2>3. Cross-Cutting Skills</h2>
+      <p class="section-subtitle">These measure judgment, translation, and integration — the signals that distinguish I, T, and M shapes.</p>
+      <div id="skillsList"></div>
+    </div>
+
+    <!-- Stage 4: AI Collaboration (standard+) -->
+    <div class="section" id="aiSection">
+      <h2>4. AI Collaboration</h2>
+      <p class="section-subtitle">How you use AI reveals whether it's replacing effort or expanding capability.</p>
+      <div id="aiItemsList"></div>
+    </div>
+
+    <!-- Stage 5: ARE Awareness (standard+) -->
+    <div class="section" id="areSection">
+      <h2>5. AI Impact on Your Work</h2>
+      <p class="section-subtitle">How is AI changing the nature of your work?</p>
+      <div id="areItemsList"></div>
+    </div>
+
+    <!-- Stage 6: Growth Direction -->
+    <div class="section" id="goalSection">
+      <h2>6. Growth Direction</h2>
+      <p class="section-subtitle">Where do you want to go next? This shapes your recommendations.</p>
+      <div id="goalOptions"></div>
+    </div>
+
+    <!-- Validation & Submit -->
+    <div id="validationMessage" class="validation hidden"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="analyzeBtn">Analyze My Profile</button>
+      <button class="btn btn-secondary" id="fillDemoBtn">Fill Demo</button>
+      <button class="btn btn-secondary" id="resetBtn">Reset</button>
+    </div>
+
+    <!-- Results -->
+    <div class="results-section" id="results">
+      <div id="resultsEmpty">
+        <p class="empty-note">Complete the assessment above and click "Analyze My Profile" to see your results.</p>
+      </div>
+
+      <div id="resultsContent" class="hidden">
+
+        <!-- Shape Scores -->
+        <div class="section">
+          <h2>Your ITM Shape</h2>
+          <div class="score-grid">
+            <div class="score-card">
+              <div class="shape-letter i">I</div>
+              <div class="score-value" id="scoreI">0</div>
+              <div class="score-meter"><div class="meter-i" id="meterI" style="width:0%"></div></div>
+            </div>
+            <div class="score-card">
+              <div class="shape-letter t">T</div>
+              <div class="score-value" id="scoreT">0</div>
+              <div class="score-meter"><div class="meter-t" id="meterT" style="width:0%"></div></div>
+            </div>
+            <div class="score-card">
+              <div class="shape-letter m">M</div>
+              <div class="score-value" id="scoreM">0</div>
+              <div class="score-meter"><div class="meter-m" id="meterM" style="width:0%"></div></div>
+            </div>
+          </div>
+
+          <div class="sub-metrics">
+            <div class="sub-metric"><div class="label">Judgment</div><div class="val" id="judgmentValue">0</div></div>
+            <div class="sub-metric"><div class="label">Breadth</div><div class="val" id="breadthValue">0</div></div>
+            <div class="sub-metric"><div class="label">Integration</div><div class="val" id="integrationValue">0</div></div>
+            <div class="sub-metric"><div class="label">AI Readiness</div><div class="val" id="aiValue">0</div></div>
+          </div>
+
+          <div id="summaryBox" class="summary-box"></div>
+          <div id="riskBox"></div>
+        </div>
+
+        <!-- AI Readiness Dashboard -->
+        <div class="section">
+          <h2>AI Readiness Dashboard</h2>
+          <div class="are-dashboard">
+            <h3>Your ARE Portfolio</h3>
+            <div class="are-bar-container">
+              <div class="are-bar-avoid" id="areBarAvoid" style="width:0%"></div>
+              <div class="are-bar-enable" id="areBarEnable" style="width:0%"></div>
+              <div class="are-bar-rebound" id="areBarRebound" style="width:0%"></div>
+            </div>
+            <div class="are-legend">
+              <span><span class="are-dot" style="background:var(--avoid)"></span> Avoid <strong id="avoidShare">0%</strong></span>
+              <span><span class="are-dot" style="background:var(--enable)"></span> Enable <strong id="enableShare">0%</strong></span>
+              <span><span class="are-dot" style="background:var(--rebound)"></span> Rebound <strong id="reboundShare">0%</strong></span>
+            </div>
+            <div class="are-stats">
+              <div class="are-stat"><div class="label">AI Readiness</div><div class="val" id="aiReadinessScore">0</div></div>
+              <div class="are-stat"><div class="label">ARE Span</div><div class="val" id="areSpanValue">0</div></div>
+              <div class="are-stat"><div class="label">Automation Exposure</div><div class="val" id="autoExposure">0%</div></div>
+              <div class="are-stat"><div class="label">Creativity Upside</div><div class="val" id="creativeUpside">0%</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Domain Breakdown -->
+        <div class="section">
+          <h2>Domain Profile</h2>
+          <p class="section-subtitle">Your top domains, colored by primary ARE category.</p>
+          <div id="domainList"></div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="section">
+          <h2>Growth Recommendations</h2>
+          <div class="rec-grid" id="recommendationGrid"></div>
+        </div>
+
+        <!-- Occupation Matching -->
+        <div class="section" id="occMatchSection" style="display:none;">
+          <h2>O*NET Occupation Matches</h2>
+          <p class="section-subtitle">Based on your domain profile, these occupations have the closest match to your skill shape.</p>
+          <div id="occMatchList"></div>
+        </div>
+
+        <!-- Export -->
+        <div class="section">
+          <h2>Export Report</h2>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="downloadJsonBtn">Download JSON</button>
+            <button class="btn btn-secondary" id="downloadTxtBtn">Download Text</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="itm_v2_bundle.js"></script>
+  <!-- Optional: O*NET bundled data for occupation matching (~25MB) -->
+  <script src="onet_data.js" onerror="console.log('onet_data.js not loaded — occupation matching disabled')"></script>
+  <script src="app_v2.js"></script>
+</body>
+</html>

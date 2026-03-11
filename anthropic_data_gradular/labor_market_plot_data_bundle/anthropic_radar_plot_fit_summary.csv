@@ -1,0 +1,7 @@
+series_compared_to_digitized_blue,rmse,correlation
+openai_gpt4_beta_weighted,0.24981669594794736,0.9516298263937825
+openai_gpt4_gamma_weighted,0.03941153577535638,0.9956492480379395
+openai_human_beta_weighted,0.2757531158375195,0.9636702901915667
+openai_human_gamma_weighted,0.10948746359783311,0.9792952712790612
+red check: anthropic_observed_exposure_weighted,0.013633302748291706,0.9992398407146226
+red check: anthropic_observed_exposure_unweighted,0.04975874663723242,0.9427859588745201

@@ -1,0 +1,9 @@
+{
+  "total_domains": 29,
+  "tier1_domains": 14,
+  "tier2_domains": 15,
+  "total_tasks_selected": 173,
+  "tasks_with_aei": 167,
+  "aei_coverage_pct": 96.5,
+  "source_tasks_total": 17714
+}

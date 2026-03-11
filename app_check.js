@@ -315,6 +315,16 @@
       return `${pct01(value)}`;
     }
 
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+    }
+
     function makeScale(name, currentValue = '') {
       const words = ['Low', 'Light', 'Regular', 'Strong', 'Core'];
       return `
@@ -452,6 +462,7 @@
     function computeMetrics(answers) {
       const domains = domainScores(answers);
       const values = domains.map(d => d.score);
+      const domainMap = new Map(domains.map(d => [d.name, d.score]));
       const total = values.reduce((sum, v) => sum + v, 0) || 1;
       const shares = values.map(v => v / total);
       const hhi = shares.reduce((sum, s) => sum + s * s, 0);
@@ -461,7 +472,7 @@
       const peak1 = domains[0]?.score || 0;
       const peak2 = domains[1]?.score || 0;
       const peak3 = domains[2]?.score || 0;
-      const adjacentBreadth = avg(domains.slice(1, 4).map(d => d.score));
+      const adjacentBreadth = avg((domains[0]?.adjacent || []).map(name => domainMap.get(name) ?? 0));
       const breadthCount = values.filter(v => v >= 0.5).length;
       const breadth = clamp(breadthCount / 4, 0, 1);
 
@@ -865,13 +876,13 @@
       matchList.innerHTML = matches.map(match => `
         <div class="match-card">
           <div class="match-top">
-            <div class="match-title">${match.title}</div>
+            <div class="match-title">${escapeHtml(match.title)}</div>
             <div class="match-score">Match ${match.score} | Coverage ${match.coverage}%</div>
           </div>
-          <div class="small">O*NET-SOC ${match.code}</div>
+          <div class="small">O*NET-SOC ${escapeHtml(match.code)}</div>
           ${match.tasks.length ? `
             <div class="task-list">
-              ${match.tasks.map(task => `<div>• ${task}</div>`).join('')}
+              ${match.tasks.map(task => `<div>• ${escapeHtml(task)}</div>`).join('')}
             </div>
           ` : ''}
         </div>
@@ -908,6 +919,7 @@
     function clearFiles() {
       state.uploaded = {};
       state.parsed = {};
+      restoreBundledData();
       updateUploadStatus();
       if (state.lastResults) renderOccupationMatches(state.lastResults.answers);
     }
@@ -999,6 +1011,28 @@
       qs('#validationMessage').textContent = '';
     }
 
+    function clearResults() {
+      state.lastResults = null;
+      qs('#resultsEmpty').classList.remove('hidden');
+      qs('#resultsContent').classList.add('hidden');
+      ['#scoreI', '#scoreT', '#scoreM', '#judgmentValue', '#breadthValue', '#integrationValue', '#aiValue'].forEach(sel => {
+        qs(sel).textContent = '0';
+      });
+      ['#meterI', '#meterT', '#meterM'].forEach(sel => {
+        qs(sel).style.width = '0%';
+      });
+      qs('#summaryBox').innerHTML = '';
+      qs('#riskBox').innerHTML = '';
+      qs('#domainList').innerHTML = '';
+      qs('#recommendationGrid').innerHTML = '';
+      qs('#matchList').innerHTML = '';
+      qs('#matchStatus').className = 'status warn';
+      qs('#matchStatus').textContent = uploadedHas(['Occupation Data.txt', 'Knowledge.txt', 'Skills.txt', 'Work Activities.txt'])
+        ? 'Run the questionnaire to view O*NET occupation matches.'
+        : 'Upload official O*NET files to enable occupation matching.';
+      qs('#copyNotice').style.display = 'none';
+    }
+
     function wireEvents() {
       qs('#analyzeBtn').addEventListener('click', () => {
         const answers = getAnswers();
@@ -1018,6 +1052,7 @@
       qs('#resetBtn').addEventListener('click', () => {
         qsa('input[type="radio"]').forEach(el => { el.checked = false; });
         clearLocal();
+        clearResults();
         updateProgress();
         hideValidation();
       });
@@ -1039,19 +1074,20 @@
     loadLocal();
     wireEvents();
 
+    function restoreBundledData() {
+      if (!window.ONET_DATA) return false;
+      for (const [filename, text] of Object.entries(window.ONET_DATA)) {
+        state.parsed[filename] = parseTsv(text);
+      }
+      return true;
+    }
+
     async function initBundled() {
       if (window.ONET_DATA) {
         qs('#uploadStatus').className = 'status warn';
         qs('#uploadStatus').textContent = 'Loading bundled O*NET database...';
         await new Promise(r => setTimeout(r, 50));
-        for (const [filename, text] of Object.entries(window.ONET_DATA)) {
-          state.uploaded[filename] = true;
-          state.parsed[filename] = parseTsv(text);
-        }
-        // Change text/buttons to reflect that data is loaded
-        const actionsDiv = qs('#dataMode .actions');
-        if(actionsDiv) actionsDiv.style.display = 'none';
-        
+        restoreBundledData();
         updateUploadStatus();
         if (state.lastResults) renderOccupationMatches(state.lastResults.answers);
       } else {
